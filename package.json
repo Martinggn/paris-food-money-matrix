@@ -15,6 +15,7 @@
   },
   "scripts": {
     "dev": "npx --yes serve -l 3000",
+    "icons": "node scripts/build-icons.js",
     "data:fetch-osm": "node scripts/fetch-osm.js",
     "data:match-registry": "node scripts/match-registry.js",
     "data:build": "node scripts/build-data.js"
