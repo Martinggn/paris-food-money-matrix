@@ -1,0 +1,1272 @@
+[
+  {
+    "brand": "Starbucks",
+    "match_names": [
+      "starbucks",
+      "starbucks coffee"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": "starbucks",
+    "owner": "Alsea (licensee of Starbucks Corporation)",
+    "note": "Starbucks stores in France are operated by Mexican listed group Alsea under licence from Starbucks Corporation.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Paul",
+    "match_names": [
+      "paul",
+      "boulangerie paul"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": "paul",
+    "owner": "Groupe Holder",
+    "note": "Bakery-café chain owned by the Holder family group.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Joe & The Juice",
+    "match_names": [
+      "joe & the juice",
+      "joe and the juice",
+      "joe & the juice paris"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": "joe-the-juice",
+    "owner": "General Atlantic",
+    "note": "Juice and coffee bar chain controlled by growth investor General Atlantic.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Breizh Café",
+    "match_names": [
+      "breizh café",
+      "breizh cafe"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": "breizh-cafe-le-marais",
+    "owner": "Artémis (Pinault family)",
+    "note": "Crêperie chain backed by Artémis, the Pinault family holding.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Columbus Café",
+    "match_names": [
+      "columbus café",
+      "columbus cafe",
+      "columbus café & co",
+      "columbus cafe & co"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": "columbus-cafe-sebastopol",
+    "owner": "Wagram Food Service (Bpifrance minority)",
+    "note": "Coffee chain run by Wagram Food Service, with Bpifrance as minority shareholder.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Pokawa",
+    "match_names": [
+      "pokawa"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": "pokawa",
+    "owner": "Vendis Capital",
+    "note": "Poke bowl chain backed by Belgian fund Vendis Capital.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Sushi Shop",
+    "match_names": [
+      "sushi shop"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": "sushi-shop",
+    "owner": "AmRest",
+    "note": "Sushi delivery and takeaway chain owned by listed restaurant group AmRest.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Kintaro",
+    "match_names": [
+      "kintaro",
+      "kintaro ramen"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": "kintaro",
+    "owner": "Kintaro Group (Bpifrance & Socadif minority)",
+    "note": "Japanese restaurant group with Bpifrance and Socadif as minority investors.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "La Croissanterie",
+    "match_names": [
+      "la croissanterie",
+      "croissanterie"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": "la-croissanterie",
+    "owner": "Gimv & Crédit Mutuel Equity",
+    "note": "Bakery-snacking chain owned by funds Gimv and Crédit Mutuel Equity.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Big Mamma",
+    "match_names": [
+      "big mamma",
+      "east mamma",
+      "pink mamma",
+      "mamma primi",
+      "ober mamma",
+      "big love",
+      "biglove",
+      "pizzeria popolare",
+      "libertino",
+      "la felicità",
+      "felicità",
+      "felicita",
+      "napoli gang",
+      "napoli gang by big mamma"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": "east-mamma",
+    "owner": "McWin Capital Partners",
+    "note": "Italian restaurant group (East Mamma, Pink Mamma, Pizzeria Popolare, Libertino, Felicità, Napoli Gang…) controlled by McWin Capital Partners.",
+    "source_url": "https://www.pariszigzag.fr/paris-au-quotidien/les-restaurants-big-mamma-se-mettent-enfin-a-la-livraison-grace-a-napoli-gang/",
+    "confidence": "high"
+  },
+  {
+    "brand": "Léon de Bruxelles",
+    "match_names": [
+      "léon de bruxelles",
+      "leon de bruxelles"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": "leon-de-bruxelles",
+    "owner": "Groupe Bertrand",
+    "note": "Mussels-and-fries brasserie chain owned by Groupe Bertrand.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Angelina",
+    "match_names": [
+      "angelina"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": "angelina",
+    "owner": "Groupe Bertrand",
+    "note": "Historic Paris tea room brand owned by Groupe Bertrand.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Coutume",
+    "match_names": [
+      "coutume",
+      "coutume café",
+      "coutume cafe"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": "coutume-babylone",
+    "owner": "Groupe Labruyère",
+    "note": "Specialty coffee brand owned by family group Labruyère.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Café Kitsuné",
+    "match_names": [
+      "café kitsuné",
+      "cafe kitsune",
+      "café kitsune"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": "cafe-kitsune-palais-royal",
+    "owner": "Maison Kitsuné",
+    "note": "Coffee shops of fashion and music label Maison Kitsuné.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Côté Sushi",
+    "match_names": [
+      "côté sushi",
+      "cote sushi"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": "cote-sushi",
+    "owner": "Montefiore Investment",
+    "note": "Japanese-Peruvian sushi chain controlled by Montefiore Investment.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Class'Croûte",
+    "match_names": [
+      "class'croûte",
+      "class'croute",
+      "class croute",
+      "class’croûte"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": "class-croute",
+    "owner": "FrenchFood Capital",
+    "note": "Sandwich and lunch chain backed by FrenchFood Capital.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Big Fernand",
+    "match_names": [
+      "big fernand"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": "big-fernand-saint-honore",
+    "owner": "BlueGem",
+    "note": "Burger chain owned by BlueGem.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Pret A Manger",
+    "match_names": [
+      "pret a manger",
+      "prêt à manger"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": "pret-a-manger",
+    "owner": "JAB Holding",
+    "note": "Sandwich and coffee chain owned by JAB Holding.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Ladurée",
+    "match_names": [
+      "ladurée",
+      "laduree"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": "laduree-royale",
+    "owner": "Lov Group",
+    "note": "Macaron and tea room house owned by Lov Group.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Bocamexa",
+    "match_names": [
+      "bocamexa"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": "bocamexa",
+    "owner": "Arts et Biens holding",
+    "note": "Mexican burrito chain owned by holding Arts et Biens.",
+    "source_url": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Hippopotamus",
+    "match_names": [
+      "hippopotamus"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Groupe Bertrand",
+    "note": "Steakhouse chain formerly part of Groupe Flo, which Groupe Bertrand took over in 2017.",
+    "source_url": "https://www.toute-la-franchise.com/article-restauration-le-groupe-bertrand-a",
+    "confidence": "high"
+  },
+  {
+    "brand": "Au Bureau",
+    "match_names": [
+      "au bureau"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Groupe Bertrand",
+    "note": "Pub-brasserie franchise chain owned by Groupe Bertrand.",
+    "source_url": null,
+    "confidence": "medium"
+  },
+  {
+    "brand": "Café Leffe",
+    "match_names": [
+      "café leffe",
+      "cafe leffe"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Groupe Bertrand",
+    "note": "Brasserie franchise operated under licence by Groupe Bertrand.",
+    "source_url": null,
+    "confidence": "medium"
+  },
+  {
+    "brand": "Le Paradis du Fruit",
+    "match_names": [
+      "le paradis du fruit",
+      "paradis du fruit"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Groupe Bertrand (Bertrand Franchise)",
+    "note": "In October 2024 Bertrand Franchise signed master-franchise contracts for Le Paradis du Fruit and Hanoï Cà Phê, paving the way for a later acquisition from the founding Louzon family (DNA Paradis Group). Naxicap had earlier exited the company.",
+    "source_url": "https://www.toute-la-franchise.com/vie-de-la-franchise-A32941-groupe-bertrand-master-franchise-paradis-fruit-hanoi-ca-phe.html",
+    "confidence": "medium"
+  },
+  {
+    "brand": "Le Pain Quotidien",
+    "match_names": [
+      "le pain quotidien",
+      "pain quotidien"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Cobepa & M80 Capital",
+    "note": "After the chain's 2020 restructuring, main shareholder Cobepa (de Spoelberch family investment company) and investment group M80 jointly bought the remaining business, including the French restaurants.",
+    "source_url": "https://www.brusselstimes.com/business/113098/investors-make-a-bid-to-save-le-pain-quotidien/",
+    "confidence": "medium"
+  },
+  {
+    "brand": "Gong Cha",
+    "match_names": [
+      "gong cha",
+      "gongcha",
+      "貢茶"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Bain Capital (previously TA Associates)",
+    "note": "TA Associates took control of Gong Cha in 2019 for about US$300m; TA later agreed to sell the brand to Bain Capital. In France the brand is run by a master franchisee.",
+    "source_url": "https://www.ta.com/news/ta-portfolio-company-gong-cha-to-be-acquired-by-bain-capital/",
+    "confidence": "high"
+  },
+  {
+    "brand": "The Coffee",
+    "match_names": [
+      "the coffee"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founders (Fertonani brothers) with VC investors incl. CapSur Capital",
+    "note": "Brazilian kiosk coffee chain founded in Curitiba in 2018; CapSur co-led its US$7.5m round in 2022 and it later raised US$10m at a US$45m valuation to expand in Europe.",
+    "source_url": "https://www.worldcoffeeportal.com/news/brazils-the-coffee-raises-10m-to-accelerate-international-expansion/",
+    "confidence": "high"
+  },
+  {
+    "brand": "GoodNews",
+    "match_names": [
+      "goodnews",
+      "good news",
+      "goodnews coffee"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founders with investors incl. Barlon Capital and La Vida es Chula",
+    "note": "Barcelona coffee-kiosk chain that raised a €11m Series A in September 2022 from investors incl. Barlon Capital and Desigual founder Thomas Meyer's La Vida es Chula; Paris was its first foreign market.",
+    "source_url": "https://www.eu-startups.com/2022/09/barcelona-based-goodnews-raises-e11-million-to-scale-its-socio-cultural-coffee-movement/",
+    "confidence": "medium"
+  },
+  {
+    "brand": "Bam Karaoke Box",
+    "match_names": [
+      "bam karaoke box",
+      "bam karaoké box",
+      "bam karaoke"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founder Arnaud Studer with Experienced Capital Partners",
+    "note": "Karaoke bar chain whose founder raised a second round from Experienced Capital Partners in 2018 to expand in France and abroad.",
+    "source_url": "https://www.cbinsights.com/company/bam-karaoke-box",
+    "confidence": "medium"
+  },
+  {
+    "brand": "Asian Club (Bao Family, Petit Bao, Gros Bao, Street Bangkok)",
+    "match_names": [
+      "petit bao",
+      "gros bao",
+      "street bangkok",
+      "street bkk",
+      "bao family"
+    ],
+    "category": "independent",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Céline Chung & Billy Pham (Asian Club)",
+    "note": "Bao Family founders Céline Chung and Billy Pham bought Thai brand Street Bangkok in 2025 and formed the Asian Club group; no investment fund is mentioned.",
+    "source_url": "https://lexpress-franchise.com/actualites/bao-family-absorbe-street-bangkok-naissance-du-groupe-asian-club/",
+    "confidence": "medium"
+  },
+  {
+    "brand": "Indiana Café",
+    "match_names": [
+      "indiana café",
+      "indiana cafe"
+    ],
+    "category": "independent",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founder Richard Alexandre (Indiana SAS)",
+    "note": "Tex-Mex bar-restaurant chain founded in Paris in the late 1980s, about 27 sites incl. franchises; no fund or parent group found.",
+    "source_url": "https://www.toute-la-franchise.com/news-indiana-cafe-concept-unique",
+    "confidence": "medium"
+  },
+  {
+    "brand": "Tripletta",
+    "match_names": [
+      "tripletta",
+      "pizzeria tripletta"
+    ],
+    "category": "independent",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Trinity Group (Valentin Bauer and partners)",
+    "note": "Neapolitan pizzeria brand of Paris-based Trinity Group, about 15 restaurants in 2026; no outside investor found.",
+    "source_url": "https://www.yonder.fr/news/restaurants/tripletta-10-ans-pizzas-2026",
+    "confidence": "medium"
+  },
+  {
+    "brand": "Tigermilk",
+    "match_names": [
+      "tigermilk",
+      "tiger milk"
+    ],
+    "category": "independent",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founder Alexis Melikov",
+    "note": "Latin-American restaurant brand founded in Paris in 2019; in 2026 the company described its funding as '100% organic'.",
+    "source_url": "https://www.restaurantonline.co.uk/Article/2026/04/02/how-paris-born-latin-american/",
+    "confidence": "medium"
+  },
+  {
+    "brand": "Le Relais de l'Entrecôte",
+    "match_names": [
+      "le relais de l'entrecôte",
+      "relais de l'entrecôte",
+      "le relais de l'entrecote",
+      "relais de l'entrecote"
+    ],
+    "category": "independent",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Burrus family (Gineste de Saurs heirs)",
+    "note": "Family-owned steak-frites group created from Paul Gineste de Saurs' 1959 concept and run by Marie-Paule Burrus' branch of the family.",
+    "source_url": "https://www.relaisdelentrecote.com/en/history",
+    "confidence": "medium"
+  },
+  {
+    "brand": "Noura",
+    "match_names": [
+      "noura",
+      "maison noura",
+      "noura brasserie",
+      "noura street food"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Bou Antoun family (Noura group, also owns Lina's)",
+    "note": "Lebanese restaurant and catering group founded by Jean-Paul Bou Antoun (first Paris site 1989), now run by his sons; it bought sandwich chain Lina's in 2013.",
+    "source_url": "https://www.the961.com/lebanese-family-prestigious-culinary-names-europe/",
+    "confidence": "medium"
+  },
+  {
+    "brand": "Ippudo",
+    "match_names": [
+      "ippudo",
+      "hakata ippudo",
+      "ippudo ramen"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Chikaranomoto Holdings",
+    "note": "Ramen chain of Fukuoka-based, Tokyo-listed Chikaranomoto Holdings, which opened in Paris in 2015-2016.",
+    "source_url": "https://www.fukuoka-now.com/en/news/hakata-ippudo-ramen-paris-shop-announced/",
+    "confidence": "high"
+  },
+  {
+    "brand": "Chatime",
+    "match_names": [
+      "chatime"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "La Kaffa International",
+    "note": "Bubble tea brand of Taiwan-listed La Kaffa International (Taipei Exchange: 2732).",
+    "source_url": "https://en.wikipedia.org/wiki/Chatime",
+    "confidence": "high"
+  },
+  {
+    "brand": "ChaPanda",
+    "match_names": [
+      "chapanda",
+      "cha panda",
+      "chabaidao",
+      "茶百道"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Sichuan Baicha Baidao Industrial (HKEX-listed)",
+    "note": "Chinese tea-drink chain listed in Hong Kong in April 2024, raising about HK$2.6bn.",
+    "source_url": "https://www.deloitte.com/cn/en/about/press-room/dtt-china-assists-listing-of-chabaidao-on-sehk.html",
+    "confidence": "high"
+  },
+  {
+    "brand": "Cotti Coffee",
+    "match_names": [
+      "cotti coffee",
+      "库迪咖啡"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Cotti Coffee (founded by Lu Zhengyao & Qian Zhiya)",
+    "note": "Chinese coffee chain founded in 2022 by Luckin Coffee co-founders; overseas brand held by Cotti Coffee International (Hong Kong).",
+    "source_url": "https://en.wikipedia.org/wiki/Cotti_Coffee",
+    "confidence": "medium"
+  },
+  {
+    "brand": "The Alley",
+    "match_names": [
+      "the alley",
+      "the alley 鹿角巷"
+    ],
+    "category": "group",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "The Alley (Taiwan, founder Chiu Mao-ting)",
+    "note": "Taiwanese bubble tea brand founded by designer Chiu Mao-ting, with 500+ stores in 17 countries by 2022.",
+    "source_url": "https://en.wikipedia.org/wiki/The_Alley_(Taiwan)",
+    "confidence": "low"
+  },
+  {
+    "brand": "Xing Fu Tang",
+    "match_names": [
+      "xing fu tang",
+      "xingfutang",
+      "幸福堂"
+    ],
+    "category": "group",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Xing Fu Tang (Taiwan)",
+    "note": "Taiwanese brown-sugar bubble tea franchisor with stores worldwide.",
+    "source_url": null,
+    "confidence": "low"
+  },
+  {
+    "brand": "Yi Fang",
+    "match_names": [
+      "yi fang",
+      "yifang",
+      "yi fang taiwan fruit tea",
+      "一芳"
+    ],
+    "category": "group",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Yi Fang Taiwan Fruit Tea (Taiwan)",
+    "note": "Taiwanese fruit-tea franchisor with stores worldwide.",
+    "source_url": null,
+    "confidence": "low"
+  },
+  {
+    "brand": "CoCo Fresh Tea & Juice",
+    "match_names": [
+      "coco fresh tea & juice",
+      "coco bubble tea",
+      "coco tea",
+      "都可"
+    ],
+    "category": "group",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "CoCo Fresh Tea & Juice (Taiwan)",
+    "note": "Taiwanese bubble tea franchisor with thousands of stores worldwide.",
+    "source_url": null,
+    "confidence": "low"
+  },
+  {
+    "brand": "Machi Machi",
+    "match_names": [
+      "machi machi",
+      "machimachi",
+      "麥吉"
+    ],
+    "category": "group",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Machi Machi (Taiwan)",
+    "note": "Taiwanese milk-tea franchisor founded in 2017.",
+    "source_url": null,
+    "confidence": "low"
+  },
+  {
+    "brand": "Pizza Hut",
+    "match_names": [
+      "pizza hut"
+    ],
+    "category": "group",
+    "show": false,
+    "fast_food": true,
+    "research_id": null,
+    "owner": "Yum! Brands (via French franchisees)",
+    "note": "Pizza delivery chain owned by listed Yum! Brands; French restaurants are run by franchisees.",
+    "source_url": null,
+    "confidence": "low"
+  },
+  {
+    "brand": "L'Atelier de Joël Robuchon",
+    "match_names": [
+      "l'atelier de joël robuchon",
+      "atelier de joël robuchon",
+      "l'atelier de joel robuchon",
+      "atelier robuchon"
+    ],
+    "category": "group",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Groupe Joël Robuchon",
+    "note": "Fine-dining brand of the international Joël Robuchon group.",
+    "source_url": null,
+    "confidence": "low"
+  },
+  {
+    "brand": "Woodiz",
+    "match_names": [
+      "woodiz"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": true,
+    "research_id": null,
+    "owner": "Founders (franchise network)",
+    "note": "Wood-fired pizza franchise launched in 2018 with about 60 points of sale, incl. takeaway kiosks; no outside investor found.",
+    "source_url": "https://www.toute-la-franchise.com/news-enseigne-woodiz-accelere-developpement-licence-marque",
+    "confidence": "low"
+  },
+  {
+    "brand": "Kurry Up",
+    "match_names": [
+      "kurry up"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": true,
+    "research_id": null,
+    "owner": "Founders (franchise network)",
+    "note": "Indian street-food quick-service chain founded in Paris in 2015, franchising since 2023; no outside investor found.",
+    "source_url": "https://www.observatoiredelafranchise.fr/creation-entreprise/franchise-kurry-up-5315.htm",
+    "confidence": "low"
+  },
+  {
+    "brand": "Clasico Argentino",
+    "match_names": [
+      "clasico argentino",
+      "clásico argentino"
+    ],
+    "category": "independent",
+    "show": true,
+    "fast_food": true,
+    "research_id": null,
+    "owner": "Founders Enrique Zanoni & Gaston Stivelmaher",
+    "note": "Argentine 'fast-good' empanada chain founded in Paris in 2011 by two Argentinians; no outside investor found.",
+    "source_url": "https://www.observatoiredelafranchise.fr/dossier-franchise/clasico-argentino-le-fast-good-en-provenance-d-argentine-1087.htm",
+    "confidence": "medium"
+  },
+  {
+    "brand": "Gallika",
+    "match_names": [
+      "gallika"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": true,
+    "research_id": null,
+    "owner": "Founders",
+    "note": "Greek pita and bowl street-food chain in Paris and La Défense; no outside investor found.",
+    "source_url": "https://www.parisbouge.com/mag/articles/restaurant-gallika-paris-la-vraie-pita-grecque-sinstalle-a-madeleine-2341",
+    "confidence": "low"
+  },
+  {
+    "brand": "Compose",
+    "match_names": [
+      "compose",
+      "compose cantine sur mesure"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": true,
+    "research_id": null,
+    "owner": "Founders (franchise network)",
+    "note": "Build-your-own salad canteen chain with about 15 sites; no outside investor found.",
+    "source_url": "https://www.toute-la-franchise.com/franchise/compose-cantine-sur-mesure",
+    "confidence": "low"
+  },
+  {
+    "brand": "Mongoo",
+    "match_names": [
+      "mongoo"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": true,
+    "research_id": null,
+    "owner": "Privately held (founded 2009)",
+    "note": "Paris salad and soup bar chain founded in 2009; no outside investor found.",
+    "source_url": "https://www.zeliq.com/company/france/accommodation-services/restaurants/mongoo?lang=en",
+    "confidence": "low"
+  },
+  {
+    "brand": "PB Poulet Braisé",
+    "match_names": [
+      "pb poulet braisé",
+      "pb poulet braise",
+      "poulet braisé"
+    ],
+    "category": "unknown",
+    "show": false,
+    "fast_food": true,
+    "research_id": null,
+    "owner": "Unknown",
+    "note": "African grilled-chicken quick-service chain.",
+    "source_url": null,
+    "confidence": "low"
+  },
+  {
+    "brand": "Pizzou",
+    "match_names": [
+      "pizzou"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founders",
+    "note": "Paris pizzeria brand with all-French ingredients and several sites (Aligre, Issy…); no outside investor found.",
+    "source_url": "https://www.sortiraparis.com/en/where-to-eat-in-paris/restaurant/articles/278752-pizzou-aligre-our-photos-of-the-beautiful-pizzas-with-toppings-100-made-in-france",
+    "confidence": "low"
+  },
+  {
+    "brand": "Popotes",
+    "match_names": [
+      "popotes"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founders (franchise network)",
+    "note": "Coffee-shop canteen chain in Paris, Lyon and Dijon developing in franchise; no outside investor found.",
+    "source_url": "https://www.toute-la-franchise.com/franchise/popotes",
+    "confidence": "low"
+  },
+  {
+    "brand": "Joayo",
+    "match_names": [
+      "joayo",
+      "joayo 13"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Unknown private owners",
+    "note": "Korean restaurant brand with several Paris sites (13e, 14e, Montparnasse, Saint-Sulpice); no outside investor found.",
+    "source_url": "https://www.opentable.com/r/joayo-13-paris",
+    "confidence": "low"
+  },
+  {
+    "brand": "Dochilak",
+    "match_names": [
+      "dochilak"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Team behind Soon Grill",
+    "note": "Korean bistro brand with sites at Montparnasse, Batignolles and Opéra, launched by the Soon Grill team.",
+    "source_url": "https://www.doitinparis.com/en/dochilak-restaurant-korean-paris-23191",
+    "confidence": "low"
+  },
+  {
+    "brand": "Kapunka",
+    "match_names": [
+      "kapunka",
+      "maison kapunka",
+      "kapunka vegan"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Laurent Casanovas",
+    "note": "Thai canteen brand taken over by restaurateur Laurent Casanovas (Maison Lautrec, Django).",
+    "source_url": "https://www.parisbouge.com/mag/articles/kapunka--panoramas-2829",
+    "confidence": "low"
+  },
+  {
+    "brand": "Mme Shawn",
+    "match_names": [
+      "mme shawn",
+      "madame shawn",
+      "mme shawn thai bistrot"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Mme Shawn Bistrot Thaï SAS",
+    "note": "Paris chain of Thai bistros with about six sites; no outside investor found.",
+    "source_url": "https://www.parisbouge.com/places/684",
+    "confidence": "low"
+  },
+  {
+    "brand": "Bozen",
+    "match_names": [
+      "bozen"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Unknown private owners",
+    "note": "Japanese restaurant chain with sites in Paris, Vincennes, Levallois and Marseille.",
+    "source_url": "https://fr.gaultmillau.com/en/news/bozen",
+    "confidence": "low"
+  },
+  {
+    "brand": "Yatai Ramen",
+    "match_names": [
+      "yatai ramen"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Unknown private owners",
+    "note": "Ramen restaurant brand with about five Paris sites.",
+    "source_url": "https://www.sortiraparis.com/en/where-to-eat-in-paris/restaurant/articles/245583-yatai-ramen-the-japanese-ramen-restaurant-in-the-8th-arrondissement",
+    "confidence": "low"
+  },
+  {
+    "brand": "Brutus",
+    "match_names": [
+      "brutus crêperie"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founders",
+    "note": "Crêperie and cider bar brand with several Paris sites and one in Lille.",
+    "source_url": "https://www.pariszigzag.fr/bar-restaurant/restaurant/brutus-chateau-deau/",
+    "confidence": "low"
+  },
+  {
+    "brand": "Gyoza Bar",
+    "match_names": [
+      "gyoza bar"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Guillaume Guedj & Shinichi Sato (Passage 53)",
+    "note": "Gyoza counter opened in 2012 by the owners of Michelin-starred Passage 53.",
+    "source_url": "https://www.lesrestos.com/decouvrir/info-du-jour/le-speakeasy-du-gyoza-bar",
+    "confidence": "low"
+  },
+  {
+    "brand": "Café Oz",
+    "match_names": [
+      "café oz",
+      "cafe oz",
+      "café oz the australian bar"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Groupe Café Oz (founders)",
+    "note": "Australian-themed bar group founded in 1994 with several Paris venues (Châtelet, Denfert, Grands Boulevards, Rooftop).",
+    "source_url": "https://fr.gaultmillau.com/fr/news/quand-un-bateau-abandonne-devient-un-restaurant-pop-et-cosy",
+    "confidence": "low"
+  },
+  {
+    "brand": "Pedra Alta",
+    "match_names": [
+      "pedra alta"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Pedra Alta (Batista family, Portugal) and franchisees",
+    "note": "Portuguese seafood brand founded by Joaquim Batista in 1987 and franchised in France.",
+    "source_url": "https://www.observatoiredelafranchise.fr/creation-entreprise/franchise-pedra-alta-4754.htm",
+    "confidence": "low"
+  },
+  {
+    "brand": "Vin & Marée",
+    "match_names": [
+      "vin & marée",
+      "vin et marée",
+      "vin & maree",
+      "vin et maree"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Unknown private owners (run by Pierre Cassagne)",
+    "note": "Small chain of four Paris seafood restaurants.",
+    "source_url": "https://www.lesrestos.com/critiques/tous-les-gouts/beaucoup/article/pierre-cassagne-directeur-des-restaurants-vin-maree",
+    "confidence": "low"
+  },
+  {
+    "brand": "Wild & The Moon",
+    "match_names": [
+      "wild & the moon",
+      "wild and the moon"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founder Emma Sawko",
+    "note": "Plant-based café brand founded by Emma Sawko (first site in Dubai, then several in Paris); no investor found.",
+    "source_url": "https://www.thebicestercollection.com/en/stories/profile-wild-and-the-moon-restaurant",
+    "confidence": "low"
+  },
+  {
+    "brand": "Flam's",
+    "match_names": [
+      "flam's",
+      "flams",
+      "flam’s"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founders (franchise network)",
+    "note": "Tarte flambée restaurant franchise dating from 1990 with about 14 sites; no fund found.",
+    "source_url": "https://www.toute-la-franchise.com/franchise/flam-s",
+    "confidence": "low"
+  },
+  {
+    "brand": "Terres de Café",
+    "match_names": [
+      "terres de café",
+      "terres de cafe"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founder Christophe Servell",
+    "note": "Paris specialty coffee roaster with its own coffee shops; no fundraising found.",
+    "source_url": "https://www.terresdecafe.com/en/content/73-terres-de-cafe-dna-values",
+    "confidence": "low"
+  },
+  {
+    "brand": "Momen'Tea",
+    "match_names": [
+      "momen'tea",
+      "momentea",
+      "momen’tea"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founders (franchise network)",
+    "note": "French bubble tea franchise created in 2015, about 20 shops; owner not identified.",
+    "source_url": "https://www.observatoiredelafranchise.fr/creation-entreprise/franchise-momentea-bubble-tea-shop-5619.htm",
+    "confidence": "low"
+  },
+  {
+    "brand": "Ama Vida",
+    "match_names": [
+      "ama vida",
+      "ama'vida",
+      "amavida"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founders (franchise network)",
+    "note": "Vegetarian bowl restaurant brand with several Paris sites, recruiting franchisees.",
+    "source_url": "https://franchiseparis-2025.eventmaker.io/en/liste-des-exposants/ama-vidacijihp7x",
+    "confidence": "low"
+  },
+  {
+    "brand": "Enza Famiglia",
+    "match_names": [
+      "enza famiglia",
+      "enza & famiglia"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Fasciana family",
+    "note": "Sicilian family Italian restaurant brand with sites at Louvre, Trocadéro and La Défense.",
+    "source_url": "https://www.gillespudlowski.com/387239/restaurants/paris-16e-enza-ou-litalie-heureuse",
+    "confidence": "low"
+  },
+  {
+    "brand": "Rose Bakery",
+    "match_names": [
+      "rose bakery"
+    ],
+    "category": "independent",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Rose & Jean-Charles Carrarini",
+    "note": "Café-bakery founded in 2002 by Rose and Jean-Charles Carrarini, also run inside Dover Street Market stores (Rose is the sister of Comme des Garçons president Adrian Joffe).",
+    "source_url": "https://www.highsnobiety.com/p/dover-street-market-rose-bakery",
+    "confidence": "medium"
+  },
+  {
+    "brand": "Cuvée Noire",
+    "match_names": [
+      "cuvée noire",
+      "cuvee noire"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founders",
+    "note": "Paris takeaway coffee shop brand founded in 2020; no fundraising found.",
+    "source_url": "https://www.sortiraparis.com/en/where-to-eat-in-paris/brunch-cafe-tea-time/articles/291815-cuvee-noire-the-good-coffee-to-go-and-affordable-in-saint-lazare",
+    "confidence": "low"
+  },
+  {
+    "brand": "La Taverne de Zhao",
+    "match_names": [
+      "la taverne de zhao",
+      "taverne de zhao"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founder Zhao Xu",
+    "note": "Small Paris group of Xi'an-style restaurants run by its founder.",
+    "source_url": null,
+    "confidence": "low"
+  },
+  {
+    "brand": "Ravioli Nord-Est",
+    "match_names": [
+      "ravioli nord-est",
+      "ravioli nord est"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founders",
+    "note": "Small Paris chain of northern Chinese dumpling restaurants.",
+    "source_url": null,
+    "confidence": "low"
+  },
+  {
+    "brand": "Le Petit Cambodge",
+    "match_names": [
+      "le petit cambodge",
+      "petit cambodge"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founders (Le Petit Cambodge / Le Cambodge team)",
+    "note": "Small Paris group of Cambodian canteens.",
+    "source_url": null,
+    "confidence": "low"
+  },
+  {
+    "brand": "Trois Fois Plus de Piment",
+    "match_names": [
+      "trois fois plus de piment",
+      "3 fois plus de piment"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founders",
+    "note": "Small Paris group of Sichuan noodle restaurants.",
+    "source_url": null,
+    "confidence": "low"
+  },
+  {
+    "brand": "Les Fondus de la Raclette",
+    "match_names": [
+      "les fondus de la raclette",
+      "fondus de la raclette"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founders",
+    "note": "Small Paris group of cheese restaurants.",
+    "source_url": null,
+    "confidence": "low"
+  },
+  {
+    "brand": "Noglu",
+    "match_names": [
+      "noglu"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Founder Frédérique Jules",
+    "note": "Gluten-free restaurant and bakery brand founded in Paris in 2012.",
+    "source_url": null,
+    "confidence": "low"
+  },
+  {
+    "brand": "Pierre Sang",
+    "match_names": [
+      "pierre sang",
+      "pierre sang in oberkampf",
+      "pierre sang on gambey"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Chef Pierre Sang Boyer",
+    "note": "Chef-owned group of Franco-Korean restaurants in Paris.",
+    "source_url": null,
+    "confidence": "low"
+  },
+  {
+    "brand": "La Cantine du Troquet",
+    "match_names": [
+      "la cantine du troquet",
+      "cantine du troquet"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Chef Christian Etchebest",
+    "note": "Chef-owned group of Basque-inspired bistros in Paris.",
+    "source_url": null,
+    "confidence": "low"
+  },
+  {
+    "brand": "Mavrommatis",
+    "match_names": [
+      "mavrommatis"
+    ],
+    "category": "independent",
+    "show": false,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Mavrommatis family",
+    "note": "Family-run group of Greek restaurants and delis in Paris.",
+    "source_url": null,
+    "confidence": "low"
+  }
+]

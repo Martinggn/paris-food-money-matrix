@@ -1,0 +1,10 @@
+# Only the site (index.html, assets/, data/places.json) and api/ are deployed.
+
+# Raw data inputs and the data pipeline
+data/source/
+scripts/
+
+# Repository documentation & local notes
+*.md
+LICENSE
+.editorconfig

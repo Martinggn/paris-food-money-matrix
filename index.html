@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paris Food Money Matrix — who owns what you eat</title>
+  <meta name="description" content="Interactive map of who owns the restaurants, cafés and bars of Paris: private equity, large groups or independents.">
+  <link rel="canonical" href="https://paris-food-money-matrix.vercel.app/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#17181D">
+
+  <!-- Link previews (WhatsApp, LinkedIn, Slack…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Paris Food Money Matrix">
+  <meta property="og:description" content="Who owns the restaurants, cafés and bars of Paris? Private equity, large groups or independents — on one map.">
+  <meta property="og:url" content="https://paris-food-money-matrix.vercel.app/">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Fonts: Pixelify Sans (title, labels), Inter (text), IBM Plex Mono (numbers) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+
+  <!-- MapLibre GL JS (pinned version) -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+  <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Left screen: status bar, title, counters, filters, list, soft keys -->
+    <aside class="rail screen">
+
+      <div class="statusbar">
+        <svg class="signal" viewBox="0 0 15 11" shape-rendering="crispEdges" aria-hidden="true">
+          <rect x="0" y="8" width="3" height="3"/><rect x="4" y="6" width="3" height="5"/>
+          <rect x="8" y="3" width="3" height="8"/><rect x="12" y="0" width="3" height="11"/>
+        </svg>
+        <button class="envelope" id="suggest-open" type="button" aria-label="Suggest a place" title="Suggest a place">
+          <svg viewBox="0 0 16 11" shape-rendering="crispEdges" aria-hidden="true">
+            <path d="M0 0h16v11H0z" fill="currentColor"/><path d="M2 2h12v7H2z" fill="var(--lcd)"/>
+            <path d="M2 2h2v1H2zM4 3h2v1H4zM6 4h4v1H6zM10 3h2v1h-2zM12 2h2v1h-2z" fill="currentColor"/>
+          </svg>
+        </button>
+        <span class="today" id="today"></span>
+        <svg class="battery" viewBox="0 0 22 11" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M0 0h20v11H0zM20 3h2v5h-2z"/><path d="M2 2h16v7H2z" fill="var(--lcd)"/>
+          <path d="M3 3h3v5H3zM7 3h3v5H7zM11 3h3v5h-3zM15 3h2v5h-2z"/>
+        </svg>
+      </div>
+
+      <!-- Scrolls as one block; search bar and group headers stay pinned -->
+      <div class="scroll" id="scroll">
+        <header class="head">
+          <h1>Paris Food <span class="money">Money</span> Matrix<span class="cursor" aria-hidden="true"></span></h1>
+          <p class="dek">Who owns the restaurants, cafés and bars of Paris? See if a spot is backed by private equity or a large group, and find an independent one nearby.</p>
+
+          <div class="icons" id="icons" aria-hidden="true"></div>
+
+          <div class="stats" id="stats"></div>
+          <div class="bar" id="bar" aria-hidden="true"></div>
+          <p class="hint">Tap a number to show or hide a category.</p>
+        </header>
+
+        <div class="controls" id="controls">
+          <input id="search" class="field search" type="search" placeholder="Search a place, owner or street…" aria-label="Search">
+          <select id="area" class="field sel" aria-label="Arrondissement"></select>
+          <select id="type" class="field sel" aria-label="Type of place"></select>
+        </div>
+
+        <div class="listwrap">
+          <p class="count" id="count" aria-live="polite"></p>
+          <div class="list" id="list"></div>
+          <p class="foot">
+            Ownership based on public sources (press, company announcements, French business registry), checked November 2026.
+            Chain branches show the owner of the brand (many are run by franchisees).
+            Venues from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> (ODbL).
+          </p>
+        </div>
+      </div>
+
+      <nav class="softkeys" aria-label="Actions">
+        <button type="button" id="softkey-suggest">Suggest</button>
+        <span class="dpad" aria-hidden="true"></span>
+        <button type="button" id="softkey-clear" title="Reset search and filters">Clear</button>
+      </nav>
+    </aside>
+
+    <!-- Right screen: the map -->
+    <main class="mapwrap screen">
+      <div id="map" class="map" role="region" aria-label="Map of Paris"></div>
+
+      <div class="zoom">
+        <button class="zbtn" id="zin" type="button" aria-label="Zoom in">+</button>
+        <button class="zbtn" id="zout" type="button" aria-label="Zoom out">−</button>
+        <button class="zbtn" id="zreset" type="button" aria-label="Back to all of Paris">⟲</button>
+      </div>
+
+      <div class="legend" id="legend"></div>
+      <article class="card" id="card" hidden aria-live="polite"></article>
+    </main>
+  </div>
+
+  <!-- "Suggest a place" dialog -->
+  <div class="modal" id="suggest" hidden>
+    <form class="sheet" id="suggest-form" role="dialog" aria-modal="true" aria-labelledby="suggest-title" novalidate>
+      <div class="sheet-bar"><span>New message</span><button class="x" type="button" id="suggest-close" aria-label="Close">×</button></div>
+      <h2 id="suggest-title">Suggest a place</h2>
+      <p class="sub">Know who owns a restaurant, café or bar in Paris? Tell us — every suggestion is fact-checked before it goes on the map.</p>
+
+      <label for="sg-name">Restaurant, café or bar</label>
+      <input id="sg-name" name="name" required maxlength="120" autocomplete="off">
+
+      <label for="sg-location">Location <i>(street or area)</i></label>
+      <input id="sg-location" name="location" maxlength="160">
+
+      <label for="sg-owner">Owner, if known</label>
+      <input id="sg-owner" name="owner" maxlength="160">
+
+      <label for="sg-source">Source link</label>
+      <input id="sg-source" name="source" type="url" maxlength="500" placeholder="https://">
+
+      <label for="sg-notes">Anything else</label>
+      <textarea id="sg-notes" name="notes" maxlength="1500"></textarea>
+
+      <label for="sg-contact">Email or @handle <i>(optional, only to credit you or follow up)</i></label>
+      <input id="sg-contact" name="contact" maxlength="160">
+
+      <!-- Honeypot: hidden from people, filled by bots -->
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button class="go" type="submit">Send</button>
+      <p class="msg" id="suggest-msg" role="status"></p>
+    </form>
+  </div>
+
+  <script src="assets/js/sprites.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
