@@ -4,6 +4,8 @@
 
 **Live site → [paris-food-money-matrix.vercel.app](https://paris-food-money-matrix.vercel.app/)**
 
+[![Paris Food Money Matrix: side panel with ownership counters and filters, and a map of Paris covered with private equity, large group and independent pins around pixel-art landmarks](docs/screenshot.jpg)](https://paris-food-money-matrix.vercel.app/)
+
 ---
 
 ## Features
@@ -62,6 +64,7 @@ npm run data:build            # 3. merge all sources into data/places.json
 │   ├── js/sprites.js        # pixel-art sprites and landmarks
 │   └── favicon.svg
 ├── api/suggest.js           # serverless function: "Suggest a place" → email
+├── docs/screenshot.jpg      # README screenshot
 ├── data/
 │   ├── places.json          # published dataset (generated)
 │   └── source/              # raw inputs: OSM venues, registry matches, chain table

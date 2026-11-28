@@ -5,6 +5,7 @@ data/source/
 scripts/
 
 # Repository documentation & local notes
+docs/
 *.md
 LICENSE
 .editorconfig
