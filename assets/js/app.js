@@ -42,9 +42,18 @@
   /** Max rows rendered per category; search and filters narrow the rest. */
   const LIST_LIMIT = 300;
 
-  const REGISTRY_NOTE =
-    "Run by its own small company. The French business registry lists only individuals " +
-    "as its directors, with no parent company.";
+  /** Explanation shown on places classified from the French business registry. */
+  function registryNote(p) {
+    const company = p.company ? `its own small company, ${titleCase(p.company)}` : "its own small company";
+    if (p.holding) {
+      return `Run by ${company}, held through ${titleCase(p.holding)}. The French business registry ` +
+        "lists only individuals behind both, with no restaurant group or fund.";
+    }
+    return `Run by ${company}. The French business registry lists only individuals as its directors, ` +
+      "with no parent company.";
+  }
+
+  const titleCase = (s) => String(s).toLowerCase().replace(/(^|[\s'’(-])(\p{L})/gu, (m, sep, ch) => sep + ch.toUpperCase());
 
   /* ------------------------------------------------------------------ *
    * State
@@ -212,6 +221,20 @@
     }
   }
 
+  /** Pin layers, bottom to top. `sizes` = zoom/scale stops (1 = 18 px pin). */
+  const PIN_LAYERS = [
+    {
+      id: "places-independent",
+      filter: ["==", ["get", "category"], "independent"],
+      sizes: [11, 0.28, 13, 0.4, 15, 0.6, 17, 0.85],
+    },
+    {
+      id: "places-owned",
+      filter: ["!=", ["get", "category"], "independent"],
+      sizes: [11, 0.4, 13, 0.55, 15, 0.8, 17, 1],
+    },
+  ];
+
   const categoryColorExpression = ["match", ["get", "category"],
     ...Object.entries(CATEGORIES).flatMap(([key, cat]) => [key, cat.color]),
     "#999999"];
@@ -235,7 +258,7 @@
       source: "places",
       filter: ["==", ["get", "id"], -1],
       paint: {
-        "circle-radius": 18,
+        "circle-radius": 13,
         "circle-color": categoryColorExpression,
         "circle-opacity": 0.22,
         "circle-stroke-width": 1.5,
@@ -244,25 +267,39 @@
       },
     });
 
+    // Independents (thousands) sit in a lower layer with smaller pins, so the
+    // private-equity and group pins — the point of the map — stay on top.
     addPinImages();
-    map.addLayer({
-      id: "places",
-      type: "symbol",
-      source: "places",
-      layout: {
-        "icon-image": ["concat", "pin-", ["get", "category"]],
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 13, 0.9, 16, 1.2],
-        "icon-allow-overlap": true,
-        "icon-ignore-placement": true,
-      },
-    });
+    for (const layer of PIN_LAYERS) {
+      map.addLayer({
+        id: layer.id,
+        type: "symbol",
+        source: "places",
+        filter: layer.filter,
+        layout: {
+          "icon-image": ["concat", "pin-", ["get", "category"]],
+          "icon-size": ["interpolate", ["linear"], ["zoom"], ...layer.sizes],
+          "icon-allow-overlap": true,
+          "icon-ignore-placement": true,
+        },
+      });
+      map.on("click", layer.id, (e) => select(e.features[0].properties.id, { fly: false }));
+      map.on("mouseenter", layer.id, () => { map.getCanvas().style.cursor = "pointer"; });
+      map.on("mouseleave", layer.id, () => { map.getCanvas().style.cursor = ""; });
+    }
 
-    map.on("click", "places", (e) => select(e.features[0].properties.id, { fly: false }));
-    map.on("mouseenter", "places", () => { map.getCanvas().style.cursor = "pointer"; });
-    map.on("mouseleave", "places", () => { map.getCanvas().style.cursor = ""; });
     map.on("click", (e) => {
-      if (!map.queryRenderedFeatures(e.point, { layers: ["places"] }).length) select(null);
+      const hit = map.queryRenderedFeatures(e.point, { layers: PIN_LAYERS.map((l) => l.id) });
+      if (!hit.length) select(null);
     });
+  }
+
+  /** Applies the current filters to both pin layers. */
+  function filterPins(visibleIds) {
+    const visible = ["in", ["get", "id"], ["literal", visibleIds]];
+    for (const layer of PIN_LAYERS) {
+      if (map.getLayer(layer.id)) map.setFilter(layer.id, ["all", layer.filter, visible]);
+    }
   }
 
   /* ------------------------------------------------------------------ *
@@ -287,9 +324,7 @@
     renderStats(matching);
     renderList(visible);
 
-    if (map.getLayer("places")) {
-      map.setFilter("places", ["in", ["get", "id"], ["literal", visible.map((p) => p.id)]]);
-    }
+    filterPins(visible.map((p) => p.id));
     if (selectedId !== null && !visible.some((p) => p.id === selectedId)) select(null);
   }
 
@@ -407,7 +442,7 @@
       ? ` <span class="price">${"€".repeat(p.price)}<s>${"€".repeat(4 - p.price)}</s></span>`
       : "";
     const ownerLabel = p.category === "private_equity" ? "Backer" : "Owner";
-    const note = p.note || (p.basis === "registry" ? REGISTRY_NOTE : "");
+    const note = p.note || (p.basis === "registry" ? registryNote(p) : "");
 
     let source = "";
     if (p.source) {
@@ -416,7 +451,8 @@
       source = `<a class="src" href="${escapeHtml(p.source)}" target="_blank" rel="noopener">Source: ${escapeHtml(host)} ↗</a>`;
     }
 
-    const nearby = nearestIndependents(p);
+    // Alternatives only make sense for places that are not independent themselves
+    const nearby = p.category === "independent" ? [] : nearestIndependents(p);
     const alternatives = nearby.length
       ? `<div class="alts"><h3>Independent nearby</h3>${nearby.map(({ place, meters }) => `
           <button class="alt" type="button" data-id="${place.id}">
@@ -556,7 +592,6 @@
     $("zout").addEventListener("click", () => map.zoomOut());
     $("zreset").addEventListener("click", () => { select(null); map.flyTo({ ...INITIAL_VIEW, speed: 1.4 }); });
 
-    $("suggest-open").addEventListener("click", openSuggest);
     $("softkey-suggest").addEventListener("click", openSuggest);
     $("suggest-close").addEventListener("click", closeSuggest);
     $("suggest").addEventListener("click", (e) => { if (e.target === $("suggest")) closeSuggest(); });
@@ -581,7 +616,6 @@
    * ------------------------------------------------------------------ */
 
   async function init() {
-    $("today").textContent = new Date().toLocaleDateString("en-GB", { month: "long", year: "numeric" });
     $("icons").innerHTML = iconRowHtml(3);
     bindEvents();
 

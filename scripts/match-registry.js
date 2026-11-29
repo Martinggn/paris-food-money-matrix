@@ -1,32 +1,49 @@
-/* =========================================================
-   Links each OpenStreetMap place to the French business registry
-   (recherche-entreprises.api.gouv.fr, free public API).
-
-   Run:  node scripts/match-registry.js
-   Input:  data/source/osm-places.json
-   Output: data/source/registry-cache.json  (one entry per place, resumable)
-
-   1. Places without a postcode get one from their GPS position
-      (api-adresse.data.gouv.fr reverse geocoding, cached in osm-addresses.json).
-   2. For each place: search the registry by name + postcode, keep an
-      active food & drink establishment (NAF 56.xx) within 75 m.
-   3. We store whether the company is run only by people or by another
-      company (parent / holding). Names of private individuals are NOT stored.
-   ========================================================= */
+/**
+ * Links OpenStreetMap venues to the companies that run them, using the
+ * French business registry (recherche-entreprises.api.gouv.fr, free public API).
+ *
+ * Usage: npm run data:match-registry   (resumable: re-run to continue)
+ *
+ * Inputs:  data/source/osm-places.json, data/source/restaurants.csv (optional)
+ * Outputs: data/source/osm-addresses.json   postcodes for venues missing one
+ *          data/source/registry-cache.json   venue (osm_id) → { siren, distance, method } | null
+ *          data/source/registry-companies.json  siren → company summary (directors, sites…)
+ *
+ * Passes:
+ *   1. name search   — same name, same postcode, food & drink company within 75 m
+ *   2. nearby search — food & drink companies within 60 m whose name or trading
+ *                      name resembles the venue's (for venues pass 1 missed)
+ *   3. companies     — directors of every matched company, of their parent
+ *                      companies, and of companies cited in the research sheet
+ *
+ * Privacy: only first and last names of directors are kept (no birth dates), and
+ * the company's diffusion status is stored so non-public records are never shown.
+ */
 
 const fs = require("fs");
 const path = require("path");
 const { parseCsv } = require("./lib/csv");
 
 const DIR = path.join(__dirname, "..", "data", "source");
-const PLACES = path.join(DIR, "osm-places.json");
-const ADDRESSES = path.join(DIR, "osm-addresses.json");
-const CACHE = path.join(DIR, "registry-cache.json");
-const MAX_DISTANCE = 75;      // metres between the map point and the registry address
-const DELAY_MS = 170;         // stay under the API limit (7 requests / second)
+const FILES = {
+  places: path.join(DIR, "osm-places.json"),
+  addresses: path.join(DIR, "osm-addresses.json"),
+  matches: path.join(DIR, "registry-cache.json"),
+  companies: path.join(DIR, "registry-companies.json"),
+  research: path.join(DIR, "restaurants.csv"),
+};
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const readJson = (f, fallback) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : fallback);
+const API = "https://recherche-entreprises.api.gouv.fr";
+const NAME_SEARCH_DISTANCE = 75;   // metres
+const NEARBY_RADIUS_KM = 0.06;
+const NEARBY_MAX_DISTANCE = 60;    // metres
+const NEARBY_MAX_PAGES = 8;        // 25 companies per page
+const WORKERS = 6;
+const REQUEST_SPACING_MS = 170;    // API limit: 7 requests / second
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const readJson = (file, fallback) => (fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, "utf8")) : fallback);
+const writeJson = (file, data) => fs.writeFileSync(file, JSON.stringify(data));
 
 function distance(aLat, aLng, bLat, bLng) {
   const R = 6371000, rad = Math.PI / 180;
@@ -35,113 +52,209 @@ function distance(aLat, aLng, bLat, bLng) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
-// ---------- 1. Missing postcodes, from GPS position (one batch request) ----------
-async function fillAddresses(places) {
-  const known = readJson(ADDRESSES, {});
-  const todo = places.filter((p) => !p.postcode && !known[p.osm_id]);
-  if (todo.length) {
-    console.log(`Finding addresses for ${todo.length} places from their GPS position…`);
-    const csv = "osm_id,lat,lon\n" + todo.map((p) => `${p.osm_id},${p.lat},${p.lng}`).join("\n");
-    const form = new FormData();
-    form.append("data", new Blob([csv], { type: "text/csv" }), "places.csv");
-    const res = await fetch("https://api-adresse.data.gouv.fr/reverse/csv/", { method: "POST", body: form });
-    if (!res.ok) throw new Error("Address service error " + res.status);
-    const { records } = parseCsv(await res.text());
-    for (const r of records) {
-      known[r.osm_id] = { street: r.result_name || null, postcode: r.result_postcode || null };
-    }
-    fs.writeFileSync(ADDRESSES, JSON.stringify(known));
-  }
-  for (const p of places) {
-    if (!p.postcode && known[p.osm_id]) {
-      p.postcode = known[p.osm_id].postcode;
-      p.street = p.street || known[p.osm_id].street;
-    }
-  }
+/* ---------- Name similarity ---------- */
+
+const STOP_WORDS = new Set(("le la les l de du des d au aux a et en chez the of and restaurant resto cafe bar " +
+  "brasserie bistrot bistro pizzeria paris sas sarl eurl sasu snc sa").split(" "));
+
+const tokens = (text) => String(text || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .replace(/[^a-z0-9]+/g, " ").split(" ").filter((t) => t.length > 1 && !STOP_WORDS.has(t));
+
+/**
+ * True when two names clearly designate the same business.
+ * Strict on purpose: "Le Café Noir" must not match "Noir Coffee Shop".
+ */
+function sameName(a, b) {
+  const ta = tokens(a), tb = tokens(b);
+  if (!ta.length || !tb.length) return false;
+  const ca = ta.join(""), cb = tb.join("");
+  if (ca === cb) return true;
+
+  // All words of the shorter name found as whole words in the longer one,
+  // only if both are of similar length ("Perle d'Or" ≠ "Perle d'Orient")
+  const [small, big] = ta.length <= tb.length ? [ta, tb] : [tb, ta];
+  const smallLength = small.join("").length, bigLength = big.join("").length;
+  if (smallLength >= 6 && smallLength / bigLength >= 0.6 && small.every((t) => big.includes(t))) return true;
+
+  // Shared significant words, only for multi-word names
+  if (ta.length < 2 || tb.length < 2) return false;
+  const shared = ta.filter((t) => t.length >= 3 && tb.includes(t)).length;
+  return shared >= 2 && shared / Math.min(ta.length, tb.length) >= 0.6;
 }
 
-// ---------- 2. Registry search ----------
-async function search(name, postcode) {
-  const url = new URL("https://recherche-entreprises.api.gouv.fr/search");
-  url.searchParams.set("q", name);
-  if (postcode) url.searchParams.set("code_postal", postcode);
-  url.searchParams.set("etat_administratif", "A");
-  url.searchParams.set("per_page", "10");
+/* ---------- API access (shared rate limit across workers) ---------- */
+
+let nextSlot = Date.now();
+async function api(endpoint, params) {
+  const wait = nextSlot - Date.now();
+  nextSlot = Math.max(nextSlot, Date.now()) + REQUEST_SPACING_MS;
+  if (wait > 0) await sleep(wait);
+
+  const url = new URL(endpoint, API);
+  for (const [key, value] of Object.entries(params)) url.searchParams.set(key, value);
   for (let attempt = 0; attempt < 5; attempt++) {
     const res = await fetch(url, { headers: { "User-Agent": "paris-food-money-matrix/1.0" } });
-    if (res.status === 429) { await sleep(2000 * (attempt + 1)); continue; }
-    if (!res.ok) throw new Error("HTTP " + res.status);
+    if (res.status === 429 || res.status >= 500) { await sleep(2000 * (attempt + 1)); continue; }
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.json();
   }
   throw new Error("Too many retries");
 }
 
-function bestMatch(place, data) {
+async function runPool(items, task, label) {
+  let next = 0, done = 0, errors = 0;
+  const worker = async () => {
+    while (next < items.length) {
+      const item = items[next++];
+      try { await task(item); } catch { errors++; }
+      done++;
+      if (done % 250 === 0 || done === items.length) {
+        flush();
+        console.log(`  ${label}: ${done}/${items.length}${errors ? `, ${errors} errors (retried next run)` : ""}`);
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: WORKERS }, worker));
+  flush();
+}
+
+/* ---------- State ---------- */
+
+const places = readJson(FILES.places, []);
+const addresses = readJson(FILES.addresses, {});
+const matches = readJson(FILES.matches, {});
+const companies = readJson(FILES.companies, {});
+const flush = () => { writeJson(FILES.matches, matches); writeJson(FILES.companies, companies); };
+
+/** Keeps the parts of a registry company record the build needs. */
+// Statutory auditors are listed among "dirigeants" but own nothing: ignore them
+const AUDITOR = /commissaire|auditeur|aux comptes/i;
+
+const COMPANY_RECORD_VERSION = 2;
+
+function summarizeCompany(c) {
+  const directors = (c.dirigeants || []).filter((d) => !AUDITOR.test(d.qualite || ""));
+  const diffusion = c.statut_diffusion || null;
+  const opposition = Boolean(c.opposition_diffusion_commerciale);
+  const namesAllowed = diffusion === "O" && !opposition;
+  return {
+    v: COMPANY_RECORD_VERSION,
+    name: c.nom_raison_sociale || c.nom_complet,
+    naf: c.activite_principale || null,
+    sites: c.nombre_etablissements_ouverts ?? null,
+    diffusion,
+    opposition,
+    // Names are kept only for companies whose data may be shown publicly
+    people: directors.filter((d) => d.type_dirigeant === "personne physique")
+      .map((d) => (namesAllowed ? { first: d.prenoms || "", last: d.nom || "" } : {})),
+    parents: directors.filter((d) => d.type_dirigeant === "personne morale")
+      .map((d) => ({ siren: d.siren || null, name: d.denomination || "" })),
+  };
+}
+
+/** Best food & drink establishment in a result list for this venue. */
+function bestEstablishment(place, results, { maxDistance, checkName }) {
   let best = null;
-  for (const company of data.results || []) {
+  for (const company of results || []) {
     for (const est of company.matching_etablissements || []) {
       if (est.etat_administratif !== "A") continue;
       const naf = est.activite_principale || company.activite_principale || "";
-      if (!naf.startsWith("56")) continue;                     // food & drink only
-      if (!est.latitude || !est.longitude) continue;
+      if (!naf.startsWith("56") || !est.latitude || !est.longitude) continue;
       const d = distance(place.lat, place.lng, Number(est.latitude), Number(est.longitude));
-      if (d > MAX_DISTANCE) continue;
-      if (!best || d < best.distance) {
-        const directors = company.dirigeants || [];
-        best = {
-          siren: company.siren,
-          company: company.nom_raison_sociale || company.nom_complet,
-          naf,
-          distance: Math.round(d),
-          open_sites: company.nombre_etablissements_ouverts ?? null,
-          people_directors: directors.filter((x) => x.type_dirigeant === "personne physique").length,
-          company_directors: directors
-            .filter((x) => x.type_dirigeant === "personne morale")
-            .map((x) => ({ name: x.denomination, siren: x.siren || null, role: x.qualite || null })),
-        };
+      if (d > maxDistance) continue;
+      if (checkName) {
+        const names = [company.nom_complet, company.nom_raison_sociale, est.nom_commercial, ...(est.liste_enseignes || [])];
+        if (!names.some((n) => sameName(place.name, n))) continue;
       }
+      if (!best || d < best.distance) best = { company, siren: company.siren, distance: Math.round(d) };
     }
   }
   return best;
 }
 
+/* ---------- Pass 0: missing postcodes from GPS position ---------- */
+
+async function fillAddresses() {
+  const todo = places.filter((p) => !p.postcode && !addresses[p.osm_id]);
+  if (!todo.length) return;
+  console.log(`Finding postcodes for ${todo.length} places…`);
+  const csv = "osm_id,lat,lon\n" + todo.map((p) => `${p.osm_id},${p.lat},${p.lng}`).join("\n");
+  const form = new FormData();
+  form.append("data", new Blob([csv], { type: "text/csv" }), "places.csv");
+  const res = await fetch("https://api-adresse.data.gouv.fr/reverse/csv/", { method: "POST", body: form });
+  if (!res.ok) throw new Error(`Address service error ${res.status}`);
+  for (const r of parseCsv(await res.text()).records) {
+    addresses[r.osm_id] = { street: r.result_name || null, postcode: r.result_postcode || null };
+  }
+  writeJson(FILES.addresses, addresses);
+}
+
+/* ---------- Main ---------- */
+
 (async () => {
-  const places = readJson(PLACES, []);
-  await fillAddresses(places);
+  await fillAddresses();
+  for (const p of places) if (!p.postcode) p.postcode = addresses[p.osm_id]?.postcode || null;
 
-  const cache = readJson(CACHE, {});
-  const todo = places.filter((p) => !(p.osm_id in cache));
-  console.log(`Registry: ${Object.keys(cache).length} already done, ${todo.length} to go.`);
+  // Pass 1 — name search
+  const pass1 = places.filter((p) => !(p.osm_id in matches));
+  console.log(`Pass 1 (name search): ${pass1.length} to check`);
+  await runPool(pass1, async (p) => {
+    const data = await api("/search", { q: p.name, ...(p.postcode && { code_postal: p.postcode }), etat_administratif: "A", per_page: 10 });
+    const m = bestEstablishment(p, data.results, { maxDistance: NAME_SEARCH_DISTANCE, checkName: false });
+    matches[p.osm_id] = m ? { siren: m.siren, distance: m.distance, method: "name" } : null;
+    if (m) companies[m.siren] = summarizeCompany(m.company);
+  }, "name search");
 
-  // Several questions at once, but never more than one new question every DELAY_MS
-  let done = 0, matched = 0, errors = 0, next = 0, nextSlot = Date.now();
-  const WORKERS = 6;
-  async function worker() {
-    while (next < todo.length) {
-      const p = todo[next++];
-      const wait = nextSlot - Date.now();
-      nextSlot = Math.max(nextSlot, Date.now()) + DELAY_MS;
-      if (wait > 0) await sleep(wait);
-      try {
-        const data = await search(p.name, p.postcode);
-        const m = bestMatch(p, data);
-        cache[p.osm_id] = m || null;
-        if (m) matched++;
-      } catch (e) {
-        errors++;   // not saved: it will be retried on the next run
-      }
-      done++;
-      if (done % 250 === 0 || done === todo.length) {
-        fs.writeFileSync(CACHE, JSON.stringify(cache));
-        console.log(`  ${done}/${todo.length} checked, ${matched} matched, ${errors} errors (retried next run)`);
-      }
+  // Pass 2 — nearby search for venues still unmatched (or matched too far away)
+  // (nearby_v 2 = all result pages read; version 1 only read the first page)
+  const pass2 = places.filter((p) => {
+    const m = matches[p.osm_id];
+    if (m === null) return true;
+    if (!m || m.nearby_v === 2) return false;
+    return !m.siren || m.distance > 50;
+  });
+  console.log(`Pass 2 (nearby search): ${pass2.length} to check`);
+  await runPool(pass2, async (p) => {
+    let m = null;
+    for (let page = 1; page <= NEARBY_MAX_PAGES && !m; page++) {
+      const data = await api("/near_point", {
+        lat: p.lat, long: p.lng, radius: NEARBY_RADIUS_KM,
+        section_activite_principale: "I", per_page: 25, page,
+      });
+      m = bestEstablishment(p, data.results, { maxDistance: NEARBY_MAX_DISTANCE, checkName: true });
+      if (page * 25 >= (data.total_results || 0)) break;
+    }
+    if (m) {
+      matches[p.osm_id] = { siren: m.siren, distance: m.distance, method: "nearby", nearby_v: 2 };
+      companies[m.siren] = summarizeCompany(m.company);
+    } else {
+      const previous = matches[p.osm_id];
+      matches[p.osm_id] = previous && previous.siren ? { ...previous, nearby_v: 2 } : { siren: null, nearby_v: 2 };
+    }
+  }, "nearby search");
+
+  // Pass 3 — company records: matched companies, their parents, research-sheet companies
+  const wanted = new Set(Object.values(matches).filter((m) => m && m.siren).map((m) => m.siren));
+  if (fs.existsSync(FILES.research)) {
+    for (const r of parseCsv(fs.readFileSync(FILES.research, "utf8")).records) {
+      const siren = /entreprise\/(\d{9})/.exec(r.source_url || "")?.[1];
+      if (siren) wanted.add(siren);
     }
   }
-  await Promise.all(Array.from({ length: WORKERS }, worker));
-  fs.writeFileSync(CACHE, JSON.stringify(cache));
+  const fetchCompanies = async (sirens, label) => {
+    const todo = [...sirens].filter((s) => s && companies[s]?.v !== COMPANY_RECORD_VERSION);
+    console.log(`Pass 3 (${label}): ${todo.length} companies to fetch`);
+    await runPool(todo, async (siren) => {
+      const data = await api("/search", { q: siren, per_page: 1 });
+      const company = (data.results || []).find((c) => c.siren === siren);
+      if (company) companies[siren] = summarizeCompany(company);
+    }, label);
+  };
+  await fetchCompanies(wanted, "companies");
+  const parents = new Set(Object.values(companies).flatMap((c) => c.parents.map((p) => p.siren)));
+  await fetchCompanies(parents, "parent companies");
 
-  const all = Object.values(cache).filter(Boolean);
-  console.log(`Done. ${all.length} places matched to a company.`);
-  console.log(`  run only by people: ${all.filter((m) => m.company_directors.length === 0).length}`);
-  console.log(`  with a parent company: ${all.filter((m) => m.company_directors.length > 0).length}`);
-})().catch((e) => { console.error(e); process.exit(1); });
+  const matched = Object.values(matches).filter((m) => m && m.siren);
+  console.log(`Done. ${matched.length} venues matched (${matched.filter((m) => m.method === "nearby").length} by nearby search), ` +
+    `${Object.keys(companies).length} company records.`);
+})().catch((err) => { console.error(err); process.exit(1); });

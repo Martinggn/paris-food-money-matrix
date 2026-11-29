@@ -10,6 +10,9 @@ node_modules/
 data/source/restaurants.csv
 data/source/restaurants-original.json
 
+# Registry directors (personal data, kept locally; only public names reach the site)
+data/source/registry-companies.json
+
 # Local assistant notes & settings
 CLAUDE.md
 .claude/settings.local.json

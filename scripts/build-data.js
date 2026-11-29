@@ -48,8 +48,11 @@ const PUBLISHABLE_STATUS = ["Sourcé (presse)", "Vérifié"];
 // A registry company counts as "independent" if run only by individuals
 // and has at most this many open sites
 const MAX_INDEPENDENT_SITES = 3;
-// Maximum distance (metres) between the map point and the registry address
-const MAX_REGISTRY_DISTANCE = 50;
+// Directing this many venue companies makes someone a multi-venue group
+const MIN_GROUP_COMPANIES = 4;
+// Maximum distance (metres) between the map point and the registry address:
+// name-search matches 50 m; nearby matches (also checked by name) 60 m
+const MAX_REGISTRY_DISTANCE = { name: 50, nearby: 60 };
 // An OpenStreetMap place this close to one of our researched places, with a
 // similar name, is the same place
 const DUPLICATE_DISTANCE = 60;
@@ -114,8 +117,8 @@ const OSM_CUISINE = {
   syrian: "Syrian", iranian: "Iranian", persian: "Persian", afghan: "Afghan", kurdish: "Kurdish",
   armenian: "Armenian", basque: "Basque", corsican: "Corsican", savoyard: "Savoyard", alsatian: "Alsatian",
 };
-const OSM_DEFAULT = { restaurant: "Restaurant", cafe: "Café", bar: "Bar", pub: "Pub" };
-const OSM_TYPE = { restaurant: "restaurant", cafe: "cafe", bar: "bar", pub: "bar" };
+const OSM_DEFAULT = { restaurant: "Restaurant", cafe: "Café", bar: "Bar", pub: "Pub", fast_food: "Fast food", bakery: "Bakery" };
+const OSM_TYPE = { restaurant: "restaurant", cafe: "cafe", bar: "bar", pub: "bar", fast_food: "restaurant", bakery: "cafe" };
 
 // ---------- Helpers ----------
 
@@ -149,6 +152,72 @@ const similarNames = (a, b) => {
 };
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null && v !== undefined && v !== ""));
 
+// ---------- Registry companies & directors ----------
+
+const companies = readJson(path.join(SRC, "registry-companies.json"), {});
+
+// Holding-company activity codes (a personal holding owning the restaurant company)
+const HOLDING_NAF = ["64.20Z", "70.10Z"];
+
+const titleCase = (s) => s.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (m, sep, ch) => sep + ch.toUpperCase());
+
+/** "Jean Pierre", "DUPONT" → "Jean Dupont"; null when the record is not public. */
+function personName(person) {
+  const first = String(person.first || "").trim().split(/\s+/)[0];
+  const last = String(person.last || "").replace(/\s*\(.*?\)/g, "").trim(); // drop "(birth name)"
+  if (!first || !last || /diffusible/i.test(first + last)) return null;
+  return `${titleCase(first)} ${titleCase(last)}`;
+}
+
+/** Public names of a company's directors, or [] if the company opted out. */
+function publicNames(company) {
+  if (!company || company.diffusion !== "O" || company.opposition) return [];
+  return [...new Set(company.people.map(personName).filter(Boolean))];
+}
+
+/** Identity used to count one person's companies: all first names + surname,
+ *  so that two people sharing a common first name and surname stay apart. */
+function publicKeys(company) {
+  if (!company || company.diffusion !== "O" || company.opposition) return [];
+  return [...new Set(company.people.filter(personName).map((p) =>
+    norm(p.first) + "|" + norm(String(p.last).replace(/\s*\(.*?\)/g, ""))))];
+}
+
+/** "A", "A & B", "A, B and others" */
+function formatNames(names) {
+  if (!names.length) return null;
+  if (names.length === 1) return names[0];
+  if (names.length === 2) return `${names[0]} & ${names[1]}`;
+  return `${names[0]}, ${names[1]} and others`;
+}
+
+const ownerRun = (names) => (formatNames(names) ? `${formatNames(names)} (owner-run)` : "Owner-operator");
+
+/**
+ * Independent if run only by individuals (directly, or through a personal
+ * holding company run only by individuals) and with at most a few sites.
+ * Returns null when the place cannot be classified with confidence.
+ */
+function classifyCompany(siren) {
+  const company = companies[siren];
+  if (!company || company.people === undefined) return { skip: "osm: company record not fetched yet" };
+  if ((company.sites ?? 1) > MAX_INDEPENDENT_SITES) return { skip: "osm: company with many sites (to research)" };
+
+  if (!company.parents.length) {
+    return { company: company.name, names: publicNames(company), keys: publicKeys(company) };
+  }
+
+  const parents = company.parents.map((p) => companies[p.siren]);
+  if (parents.some((p) => !p)) return { skip: "osm: parent company not fetched yet" };
+  const personalHoldings = parents.every((p) =>
+    !p.parents.length && (HOLDING_NAF.includes(p.naf) || (p.sites ?? 1) <= MAX_INDEPENDENT_SITES));
+  if (!personalHoldings) return { skip: "osm: run by another company (owner to research)" };
+
+  const names = [...new Set([...parents.flatMap(publicNames), ...publicNames(company)])];
+  const keys = [...new Set([...parents.flatMap(publicKeys), ...publicKeys(company)])];
+  return { company: company.name, holding: parents.map((p) => p.name).join(", "), names, keys };
+}
+
 // ---------- 1. Our own research ----------
 
 const { records } = parseCsv(fs.readFileSync(RESEARCH_CSV, "utf8"));
@@ -164,12 +233,20 @@ for (const r of records) {
   const lat = parseFloat(r.lat), lng = parseFloat(r.lng);
   if (!Number.isFinite(lat) || !Number.isFinite(lng)) { skip("research: no GPS coordinates"); continue; }
 
+  // Small independents researched by hand: name their directors from the registry
+  let owner = r.owner_en || r.proprietaire;
+  if (category === "independent" && /^(Founder-owned|Owner-operator)$/.test(owner)) {
+    const siren = /entreprise\/(\d{9})/.exec(r.source_url || "")?.[1];
+    const names = publicNames(companies[siren]);
+    if (names.length) owner = ownerRun(names);
+  }
+
   const [cuisine, type] = TYPES[r.type] || [r.type, "restaurant"];
   published.push(clean({
     id: r.id, name: r.nom, type, cuisine,
     price: [1, 2, 3, 4].includes(Number(r.prix)) ? Number(r.prix) : null,
     address: r.adresse, arr: arrondissement(r), lat, lng,
-    owner: r.owner_en || r.proprietaire, category,
+    owner, category,
     since: firstYear(r.since_year), founded: firstYear(r.depuis),
     note: r.note_en || null, source: r.source_url || null,
     chain: String(r.chaine).toLowerCase() === "true" || null,
@@ -180,7 +257,9 @@ const researched = published.slice();
 
 // ---------- 2 & 3. OpenStreetMap places ----------
 
-const osm = readJson(path.join(SRC, "osm-places.json"), []);
+// Fast food outlets and bakeries are only used for branches of known chains
+const extra = readJson(path.join(SRC, "osm-extra.json"), []).map((p) => ({ ...p, chainOnly: true }));
+const osm = [...readJson(path.join(SRC, "osm-places.json"), []), ...extra];
 const addresses = readJson(path.join(SRC, "osm-addresses.json"), {});
 const registry = readJson(path.join(SRC, "registry-cache.json"), {});
 const chains = readJson(path.join(SRC, "chains.json"), []);
@@ -204,12 +283,15 @@ for (const p of osm) {
   seen.add(key);
 
   // Already in our own research
-  if (researched.some((r) => distance(p.lat, p.lng, r.lat, r.lng) < DUPLICATE_DISTANCE && similarNames(p.name, r.name))) {
-    skip("osm: already in our research"); continue;
-  }
-
   const postcode = p.postcode || addresses[p.osm_id]?.postcode || null;
   const street = p.street || addresses[p.osm_id]?.street || null;
+
+  // Already in our own research (close by, or same street address on a large site)
+  const sameAddress = (r) => street && /^\d/.test(street) && norm(r.address).startsWith(norm(street) + " ");
+  if (researched.some((r) => similarNames(p.name, r.name) && (distance(p.lat, p.lng, r.lat, r.lng) < DUPLICATE_DISTANCE
+    || (distance(p.lat, p.lng, r.lat, r.lng) < 150 && sameAddress(r))))) {
+    skip("osm: already in our research"); continue;
+  }
   const arr = arrFromPostcode(postcode);
   if (!arr) { skip("osm: outside Paris postcodes"); continue; }
 
@@ -228,12 +310,16 @@ for (const p of osm) {
   if (chain) {
     if (chain.fast_food) { skip("osm: fast-food chain"); continue; }
     if (!chain.show) { skip("osm: chain not verified enough"); continue; }
+    // Same shop mapped twice (e.g. as a café and as a bakery)
+    if (published.some((q) => q.brand === chain.brand && distance(p.lat, p.lng, q.lat, q.lng) < 30)) {
+      skip("osm: duplicate in OpenStreetMap"); continue;
+    }
     const ref = chain.research_id && byId[chain.research_id];
     published.push(clean({
       ...base,
       owner: (ref && ref.owner_en) || chain.owner,
       category: chain.category,
-      since: ref ? firstYear(ref.since_year) : null,
+      since: ref ? firstYear(ref.since_year) : (chain.since || null),
       note: (ref && ref.note_en) || chain.note,
       source: (ref && ref.source_url) || chain.source_url,
       chain: true,
@@ -243,22 +329,79 @@ for (const p of osm) {
     continue;
   }
 
+  if (p.chainOnly) { skip("osm: fast food or bakery outside known chains"); continue; }
+
   // 3. French business registry
   const m = registry[p.osm_id];
   if (m === undefined) { skip("osm: not yet checked in the registry"); continue; }
-  if (m === null) { skip("osm: no matching company in the registry"); continue; }
-  if (m.distance > MAX_REGISTRY_DISTANCE) { skip("osm: registry match too far away (unsure)"); continue; }
-  if (m.company_directors.length > 0) { skip("osm: run by another company (owner to research)"); continue; }
-  if ((m.open_sites ?? 1) > MAX_INDEPENDENT_SITES) { skip("osm: company with many sites (to research)"); continue; }
+  if (!m || !m.siren) { skip("osm: no matching company in the registry"); continue; }
+  if (m.distance > MAX_REGISTRY_DISTANCE[m.method || "name"]) { skip("osm: registry match too far away (unsure)"); continue; }
+
+  const result = classifyCompany(m.siren);
+  if (result.skip) { skip(result.skip); continue; }
 
   published.push(clean({
     ...base,
-    owner: "Owner-operator",
+    owner: ownerRun(result.names),
     category: "independent",
+    company: result.company,
+    holding: result.holding || null,
     source: `https://annuaire-entreprises.data.gouv.fr/entreprise/${m.siren}`,
     basis: "registry",
+    _siren: m.siren,
+    _names: result.names,
+    _keys: result.keys,
   }));
 }
+
+// ---------- 4. Multi-venue operators ----------
+// Restaurateurs often run each venue through its own small company. Someone who
+// directs several of these companies runs a group, not an independent place.
+
+const companiesByPerson = {};
+for (const p of published) {
+  for (const key of p._keys || []) (companiesByPerson[key] ||= new Set()).add(p._siren);
+}
+// "jean pierre|dupont" -> "Jean Dupont"
+const keyToName = (key) => { const [first, last] = key.split("|"); return titleCase(`${first.split(" ")[0]} ${last}`); };
+// Each group is keyed by its best-connected director
+const groupKey = (p) => {
+  const lead = (p._keys || []).slice().sort((a, b) => companiesByPerson[b].size - companiesByPerson[a].size)[0];
+  return lead && companiesByPerson[lead].size >= MIN_GROUP_COMPANIES ? lead : null;
+};
+const groups = {};
+for (const p of published) {
+  const key = groupKey(p);
+  if (key) (groups[key] ||= []).push(p);
+}
+
+/** "OB HOLDING" → "OB Holding", "C&S GROUP" → "C&S Group", "M.A.A.B." kept. */
+const companyCase = (s) => s.split(" ").map((w) =>
+  /[&.]/.test(w) || (w.length <= 2 && !/^(DE|DU|LA|LE|ET|EN)$/.test(w)) || !/[AEIOUY]/.test(w) ? w : titleCase(w)).join(" ");
+
+/** Company name for a group: a "Groupe …" company, else a holding shared by
+ *  several venues, else "<Surname> group". */
+function groupName(lead, places) {
+  const companyNames = places.map((p) => p.company).filter(Boolean);
+  const groupe = companyNames.find((c) => /^groupe\s/i.test(c));
+  if (groupe) return companyCase(groupe);
+  const holdings = {};
+  for (const p of places) for (const h of (p.holding || "").split(", ").filter(Boolean)) holdings[h] = (holdings[h] || 0) + 1;
+  const [holding, uses] = Object.entries(holdings).sort((a, b) => b[1] - a[1])[0] || [];
+  if (uses >= 2) return companyCase(holding);
+  return `${titleCase(lead.split("|")[1])} group`;
+}
+
+for (const [lead, places] of Object.entries(groups)) {
+  const name = groupName(lead, places);
+  const venues = companiesByPerson[lead].size;
+  for (const p of places) {
+    p.category = "group";
+    p.owner = `${name} (${formatNames(p._names)})`;
+    p.note = `Part of ${name}: ${keyToName(lead)} directs at least ${venues} restaurant companies in Paris, according to the French business registry — a group run as separate small companies.`;
+  }
+}
+for (const p of published) { delete p._siren; delete p._names; delete p._keys; }
 
 published.sort((a, b) => a.name.localeCompare(b.name, "fr"));
 fs.writeFileSync(OUTPUT, JSON.stringify(published) + "\n");

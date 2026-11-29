@@ -38,31 +38,13 @@
 <body>
   <div class="app">
 
-    <!-- Left screen: status bar, title, counters, filters, list, soft keys -->
+    <!-- Left screen: title, counters, filters, list, soft keys -->
     <aside class="rail screen">
-
-      <div class="statusbar">
-        <svg class="signal" viewBox="0 0 15 11" shape-rendering="crispEdges" aria-hidden="true">
-          <rect x="0" y="8" width="3" height="3"/><rect x="4" y="6" width="3" height="5"/>
-          <rect x="8" y="3" width="3" height="8"/><rect x="12" y="0" width="3" height="11"/>
-        </svg>
-        <button class="envelope" id="suggest-open" type="button" aria-label="Suggest a place" title="Suggest a place">
-          <svg viewBox="0 0 16 11" shape-rendering="crispEdges" aria-hidden="true">
-            <path d="M0 0h16v11H0z" fill="currentColor"/><path d="M2 2h12v7H2z" fill="var(--lcd)"/>
-            <path d="M2 2h2v1H2zM4 3h2v1H4zM6 4h4v1H6zM10 3h2v1h-2zM12 2h2v1h-2z" fill="currentColor"/>
-          </svg>
-        </button>
-        <span class="today" id="today"></span>
-        <svg class="battery" viewBox="0 0 22 11" shape-rendering="crispEdges" aria-hidden="true">
-          <path d="M0 0h20v11H0zM20 3h2v5h-2z"/><path d="M2 2h16v7H2z" fill="var(--lcd)"/>
-          <path d="M3 3h3v5H3zM7 3h3v5H7zM11 3h3v5h-3zM15 3h2v5h-2z"/>
-        </svg>
-      </div>
 
       <!-- Scrolls as one block; search bar and group headers stay pinned -->
       <div class="scroll" id="scroll">
         <header class="head">
-          <h1>Paris Food <span class="money">Money</span> Matrix<span class="cursor" aria-hidden="true"></span></h1>
+          <h1>Paris Food<br><span class="money">Money</span> Matrix</h1>
           <p class="dek">Who owns the restaurants, cafés and bars of Paris? See if a spot is backed by private equity or a large group, and find an independent one nearby.</p>
 
           <div class="icons" id="icons" aria-hidden="true"></div>

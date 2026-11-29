@@ -1,6 +1,6 @@
 # Paris Food Money Matrix
 
-**Who owns what you eat in Paris?** An interactive map of 5,600+ restaurants, cafés and bars, showing whether each one is backed by **private equity**, owned by a **large group**, or run **independently** — and pointing you to the nearest independent alternative.
+**Who owns what you eat in Paris?** An interactive map of 7,500+ restaurants, cafés, bars and bakeries, showing whether each one is backed by **private equity**, owned by a **large group**, or run **independently** — and pointing you to the nearest independent alternative.
 
 **Live site → [paris-food-money-matrix.vercel.app](https://paris-food-money-matrix.vercel.app/)**
 
@@ -27,10 +27,10 @@ Every place on the map comes from one of three sources, in order of priority:
 | Source | What it provides | Count |
 | --- | --- | --- |
 | **Hand-researched places** | Ownership verified against press articles, company announcements and the business registry; English notes and price levels. | ~110 |
-| **Chain brands** | A table of ~40 verified brands (Starbucks, Big Mamma, Le Pain Quotidien…). Every branch inherits the owner of its brand. | ~220 |
-| **OpenStreetMap + French business registry** | Venues from OpenStreetMap matched to the company running them (same name, ≤ 50 m). A company with at most three sites and only individuals as directors is classified as independent. | ~5,300 |
+| **Chain brands** | A table of ~60 verified brands — restaurants, cafés, fast food and bakery chains (Starbucks, Big Mamma, Subway, O'Tacos, Le Grenier à Pain…). Every branch inherits the owner of its brand. | ~600 |
+| **OpenStreetMap + French business registry** | Venues from OpenStreetMap matched to the company running them — by name (≤ 50 m) or by a nearby search on registered trading names (≤ 60 m). A company with at most three sites, run only by individuals (directly or through a personal holding), is classified as independent and shown with its directors' names — unless the same people direct four or more such venue companies, in which case the place is shown as part of a multi-venue group. | ~7,000 |
 
-Places that cannot be classified with confidence — for instance a venue run by a company whose parent is unknown — are left out rather than guessed. Fast-food outlets are excluded.
+Places that cannot be classified with confidence — for instance a venue run by a company whose parent is unknown — are left out rather than guessed. Fast food outlets and bakeries are included only when they belong to a verified chain.
 
 The pipeline lives in [`scripts/`](scripts):
 
@@ -40,7 +40,7 @@ npm run data:match-registry   # 2. match them to the business registry (resumabl
 npm run data:build            # 3. merge all sources into data/places.json
 ```
 
-> The hand-research spreadsheet (`data/source/restaurants.csv`) contains working notes and is kept out of this repository, so step 3 only runs on the maintainer's machine. The published dataset, [`data/places.json`](data/places.json), is committed.
+> The hand-research spreadsheet (`data/source/restaurants.csv`) and the registry extract (`data/source/registry-companies.json`) contain working notes and personal data, and are kept out of this repository, so steps 2–3 only run fully on the maintainer's machine. The published dataset, [`data/places.json`](data/places.json), is committed.
 
 ### Limitations
 
@@ -104,7 +104,7 @@ The site deploys automatically to Vercel on every push to `main`. The suggestion
 - Map tiles: [OpenFreeMap](https://openfreemap.org/), © OpenMapTiles, © OpenStreetMap contributors
 - Ownership notes: press articles and company announcements, linked from each card
 
-No personal data about private individuals is published: small independent places are shown as *owner-operator*, and only public figures (well-known chefs, families behind historic venues) are named.
+Directors of independent places are named as listed in the public business registry (first and last name only). Companies that are not publicly listed or that opted out of re-use are always shown as *owner-operator*, and the raw registry extract is not published in this repository.
 
 ## License
 

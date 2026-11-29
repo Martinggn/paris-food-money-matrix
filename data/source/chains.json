@@ -151,7 +151,11 @@
       "felicità",
       "felicita",
       "napoli gang",
-      "napoli gang by big mamma"
+      "napoli gang by big mamma",
+      "popolare",
+      "gloria osteria",
+      "gloria osteria paris",
+      "no entry"
     ],
     "category": "private_equity",
     "show": true,
@@ -273,16 +277,18 @@
     "brand": "Pret A Manger",
     "match_names": [
       "pret a manger",
-      "prêt à manger"
+      "prêt à manger",
+      "pret"
     ],
-    "category": "group",
+    "category": "private_equity",
     "show": true,
     "fast_food": false,
     "research_id": "pret-a-manger",
     "owner": "JAB Holding",
-    "note": "Sandwich and coffee chain owned by JAB Holding.",
-    "source_url": null,
-    "confidence": "high"
+    "note": "Sandwich chain bought in 2018 from private equity firm Bridgepoint by JAB, the Reimann family's investment firm, which also owns Krispy Kreme and Panera.",
+    "source_url": "https://www.businesswire.com/news/home/20180529005525/en/",
+    "confidence": "high",
+    "since": 2018
   },
   {
     "brand": "Ladurée",
@@ -694,13 +700,13 @@
       "pizza hut"
     ],
     "category": "group",
-    "show": false,
-    "fast_food": true,
+    "show": true,
+    "fast_food": false,
     "research_id": null,
-    "owner": "Yum! Brands (via French franchisees)",
-    "note": "Pizza delivery chain owned by listed Yum! Brands; French restaurants are run by franchisees.",
-    "source_url": null,
-    "confidence": "low"
+    "owner": "Yum! Brands",
+    "note": "Pizza chain owned by listed US group Yum! Brands, which took back direct control of its French network.",
+    "source_url": "https://www.lhotellerie-restauration.fr/actualite/yum-brands-reprend-la-gestion-de-pizza-hut-en-france",
+    "confidence": "high"
   },
   {
     "brand": "L'Atelier de Joël Robuchon",
@@ -1268,5 +1274,293 @@
     "note": "Family-run group of Greek restaurants and delis in Paris.",
     "source_url": null,
     "confidence": "low"
+  },
+  {
+    "brand": "Subway",
+    "match_names": [
+      "subway"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Roark Capital",
+    "note": "Sandwich chain bought by US private equity firm Roark Capital for about $9.6bn in 2024. French shops are run by franchisees.",
+    "source_url": "https://newsroom.subway.com/2024-04-30-Subway-R-Sale-to-Roark-is-Complete",
+    "since": 2024,
+    "confidence": "high"
+  },
+  {
+    "brand": "Dunkin'",
+    "match_names": [
+      "dunkin'",
+      "dunkin",
+      "dunkin donuts",
+      "dunkin' donuts"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Roark Capital (Inspire Brands); in France, QSRP (Kharis Capital)",
+    "note": "Owned by Inspire Brands, part of Roark Capital's portfolio. Brought to France in 2024 by QSRP, the restaurant platform controlled by Kharis Capital.",
+    "source_url": "https://www.worldcoffeeportal.com/news/inspire-brands-signs-deal-with-qsrp-to-launch-dunkin-in-france/",
+    "since": 2024,
+    "confidence": "high"
+  },
+  {
+    "brand": "O'Tacos",
+    "match_names": [
+      "o'tacos",
+      "o tacos",
+      "otacos"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Kharis Capital (QSRP)",
+    "note": "French tacos chain controlled since 2018 by investment fund Kharis Capital, through its QSRP restaurant platform, with the founders still involved.",
+    "source_url": "https://www.toute-la-franchise.com/news-o-tacos-kharis-capital",
+    "since": 2018,
+    "confidence": "high"
+  },
+  {
+    "brand": "G La Dalle",
+    "match_names": [
+      "g la dalle"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Kharis Capital (QSRP)",
+    "note": "Fast-food brand developed by QSRP, the restaurant platform whose main shareholder is Kharis Capital.",
+    "source_url": "https://www.toute-la-franchise.com/article-otacos-dunkin-chopstix",
+    "since": null,
+    "confidence": "medium"
+  },
+  {
+    "brand": "Chopstix",
+    "match_names": [
+      "chopstix"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Kharis Capital (QSRP)",
+    "note": "Asian fast-food chain brought to France in 2026 by QSRP, the restaurant platform whose main shareholder is Kharis Capital.",
+    "source_url": "https://www.toute-la-franchise.com/article-otacos-dunkin-chopstix",
+    "since": 2026,
+    "confidence": "high"
+  },
+  {
+    "brand": "Quick",
+    "match_names": [
+      "quick"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Kharis Capital (QSRP)",
+    "note": "Burger chain developed by QSRP, the restaurant platform whose main shareholder is Kharis Capital.",
+    "source_url": "https://www.toute-la-franchise.com/article-otacos-dunkin-chopstix",
+    "since": null,
+    "confidence": "medium"
+  },
+  {
+    "brand": "Popeyes",
+    "match_names": [
+      "popeyes",
+      "popeyes louisiana kitchen"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "TDR Capital",
+    "note": "Fried-chicken chain launched in France in 2021 by a company backed by British private equity firm TDR Capital.",
+    "source_url": "https://tdrcapital.com/?p=1481",
+    "since": 2021,
+    "confidence": "high"
+  },
+  {
+    "brand": "Buffalo Grill",
+    "match_names": [
+      "buffalo grill"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "TDR Capital",
+    "note": "Steakhouse chain owned by British private equity firm TDR Capital.",
+    "source_url": "https://www.franchise-magazine.com/news-franchise/restauration-rapide-popeyes-buffalo-grill-courtepaille-decembre-2021",
+    "since": null,
+    "confidence": "medium"
+  },
+  {
+    "brand": "Burger King",
+    "match_names": [
+      "burger king"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Groupe Bertrand, with private equity investors (Bridgepoint since 2018)",
+    "note": "The French master franchise is controlled by Groupe Bertrand; private equity firm Bridgepoint took a significant minority stake in 2018.",
+    "source_url": "https://bridgepointgroup.com/about-us/news-and-insights/press-releases/2018/Bridgepoint-with-Groupe-Bertrand-support-development-BURGER-KING-franchise",
+    "since": 2018,
+    "confidence": "high"
+  },
+  {
+    "brand": "The French Bastards",
+    "match_names": [
+      "the french bastards",
+      "french bastards"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Experienced Capital (minority) with the founders",
+    "note": "Bakery chain founded in 2018; investment fund Experienced Capital bought a 30% stake to grow the network.",
+    "source_url": "https://www.cfnews.net/L-actualite/Capital-innovation-developpement/Operations/Augmentation-de-capital/The-French-Bastards-petri-par-un-investisseur-484815",
+    "since": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Le Grenier à Pain",
+    "match_names": [
+      "le grenier a pain",
+      "grenier a pain"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Carlos Verkaeren with Pléiade Investissement",
+    "note": "Bakery chain taken over in 2018 by former Poult CEO Carlos Verkaeren, backed by investment firm Pléiade Investissement.",
+    "source_url": "https://www.cfnews.net/L-actualite/LBO/Operations/MBI/Le-Grenier-a-Pain-faconne-son-MBI-279841",
+    "since": 2018,
+    "confidence": "high"
+  },
+  {
+    "brand": "Maison Pradier",
+    "match_names": [
+      "maison pradier"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "La Croissanterie (Gimv & Crédit Mutuel Equity)",
+    "note": "Bakery-café chain bought with its parent Groupe Rush by La Croissanterie, which is backed by investment funds Gimv and Crédit Mutuel Equity.",
+    "source_url": "https://www.oaklins.com/co/en/deals/104832/",
+    "since": null,
+    "confidence": "medium"
+  },
+  {
+    "brand": "McDonald's",
+    "match_names": [
+      "mcdonald's",
+      "mcdonalds",
+      "mcdonald s",
+      "mc donald's"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "McDonald's Corporation",
+    "note": "Listed US fast-food group; most French restaurants are run by franchisees.",
+    "source_url": "https://corporate.mcdonalds.com/",
+    "since": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "KFC",
+    "match_names": [
+      "kfc",
+      "kentucky fried chicken"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Yum! Brands",
+    "note": "Fried-chicken chain owned by listed US group Yum! Brands; French restaurants are run by the brand and its franchisees.",
+    "source_url": "https://www.yum.com/",
+    "since": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Domino's",
+    "match_names": [
+      "domino's",
+      "domino's pizza",
+      "dominos",
+      "dominos pizza"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Domino's Pizza Enterprises",
+    "note": "The French network belongs to Domino's Pizza Enterprises, the listed Australian master franchisee of the brand.",
+    "source_url": "https://www.fooderise.com/en/blog/dominos-pizza-france-histoire-1989-2024",
+    "since": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Five Guys",
+    "match_names": [
+      "five guys"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Five Guys Enterprises (Murrell family)",
+    "note": "US burger chain owned by its founding Murrell family, run in France by its subsidiary Five Guys France.",
+    "source_url": "https://annuaire-entreprises.data.gouv.fr/entreprise/817518244",
+    "since": null,
+    "confidence": "medium"
+  },
+  {
+    "brand": "Brioche Dorée",
+    "match_names": [
+      "brioche doree"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Groupe Le Duff",
+    "note": "Bakery-café chain of Groupe Le Duff, the Rennes-based family group behind Del Arte and Bridor.",
+    "source_url": "https://www.groupeleduff.com/",
+    "since": null,
+    "confidence": "high"
+  },
+  {
+    "brand": "Michalak",
+    "match_names": [
+      "michalak",
+      "la boulangerie michalak",
+      "cafe michalak",
+      "boulangerie michalak"
+    ],
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Kresk Développement",
+    "note": "Pastry and bakery brand of chef Christophe Michalak. Investment fund Kresk Développement bought 70% in 2023, then the rest in 2026 when the founder stepped back.",
+    "source_url": "https://www.cfnews.net/L-actualite/LBO/Operations/Rachat-de-titres/Michalak-prend-gout-a-l-actionnariat-financier-682853",
+    "since": 2023,
+    "confidence": "high"
   }
 ]
