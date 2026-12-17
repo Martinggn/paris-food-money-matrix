@@ -51,8 +51,9 @@ const MAX_INDEPENDENT_SITES = 3;
 // Directing this many venue companies makes someone a multi-venue group
 const MIN_GROUP_COMPANIES = 4;
 // Maximum distance (metres) between the map point and the registry address:
-// name-search matches 50 m; nearby matches (also checked by name) 60 m
-const MAX_REGISTRY_DISTANCE = { name: 50, nearby: 60 };
+// name-search matches 50 m; nearby matches (also checked by name) 60 m;
+// address matches (one name contained in the other) 25 m
+const MAX_REGISTRY_DISTANCE = { name: 50, nearby: 60, address: 25 };
 // An OpenStreetMap place this close to one of our researched places, with a
 // similar name, is the same place
 const DUPLICATE_DISTANCE = 60;
@@ -89,6 +90,7 @@ const TYPES = {
   "Café-restaurant": ["Café-restaurant", "cafe"],
   "Salon de thé": ["Tea room", "cafe"],
   "Boulangerie": ["Bakery", "cafe"],
+  "Chocolaterie": ["Chocolatier", "cafe"],
   "Bar à jus / café": ["Juice bar", "cafe"],
   "Bar": ["Bar", "bar"],
   "Bar / restaurant": ["Bar & restaurant", "bar"],
@@ -267,12 +269,37 @@ const chains = readJson(path.join(SRC, "chains.json"), []);
 function findChain(place) {
   const n = norm(place.name), b = norm(place.brand);
   for (const c of chains) {
+    // Venues pinned one by one (names too common to match safely)
+    if ((c.osm_ids || []).includes(place.osm_id)) return c;
     // (names in Chinese characters become empty once simplified: ignore them)
     for (const m of c.match_names.map(norm).filter((x) => x.length >= 3)) {
       if (n === m || (b && b === m) || (m.length >= 6 && n.startsWith(m + " "))) return c;
     }
   }
   return null;
+}
+
+// Groups whose venues are run by companies held by a known parent company
+// (chains.json "parent_sirens"), found through the business registry
+const chainByParent = {};
+for (const c of chains) for (const s of c.parent_sirens || []) chainByParent[s] = c;
+const groupByParent = (company) =>
+  (company?.parents || []).map((p) => chainByParent[p.siren]).find(Boolean) || null;
+
+/** A branch of a chain or group: inherits the brand's owner, note and source. */
+function chainPlace(base, chain, siren = null) {
+  const ref = chain.research_id && byId[chain.research_id];
+  return clean({
+    ...base,
+    owner: (ref && ref.owner_en) || chain.owner,
+    category: chain.category,
+    since: ref ? firstYear(ref.since_year) : (chain.since || null),
+    note: (ref && ref.note_en) || chain.note,
+    source: (ref && ref.source_url) || chain.source_url || (siren && `https://annuaire-entreprises.data.gouv.fr/entreprise/${siren}`),
+    chain: true,
+    brand: chain.brand,
+    basis: "chain",
+  });
 }
 
 const seen = new Set();
@@ -284,7 +311,9 @@ for (const p of osm) {
 
   // Already in our own research
   const postcode = p.postcode || addresses[p.osm_id]?.postcode || null;
-  const street = p.street || addresses[p.osm_id]?.street || null;
+  // A bare house number ("140") is not an address: prefer the looked-up one
+  const osmStreet = p.street && !/^\d+\s*\w?$/.test(p.street) ? p.street : null;
+  const street = osmStreet || addresses[p.osm_id]?.street || p.street || null;
 
   // Already in our own research (close by, or same street address on a large site)
   const sameAddress = (r) => street && /^\d/.test(street) && norm(r.address).startsWith(norm(street) + " ");
@@ -314,18 +343,7 @@ for (const p of osm) {
     if (published.some((q) => q.brand === chain.brand && distance(p.lat, p.lng, q.lat, q.lng) < 30)) {
       skip("osm: duplicate in OpenStreetMap"); continue;
     }
-    const ref = chain.research_id && byId[chain.research_id];
-    published.push(clean({
-      ...base,
-      owner: (ref && ref.owner_en) || chain.owner,
-      category: chain.category,
-      since: ref ? firstYear(ref.since_year) : (chain.since || null),
-      note: (ref && ref.note_en) || chain.note,
-      source: (ref && ref.source_url) || chain.source_url,
-      chain: true,
-      brand: chain.brand,
-      basis: "chain",
-    }));
+    published.push(chainPlace(base, chain));
     continue;
   }
 
@@ -336,6 +354,14 @@ for (const p of osm) {
   if (m === undefined) { skip("osm: not yet checked in the registry"); continue; }
   if (!m || !m.siren) { skip("osm: no matching company in the registry"); continue; }
   if (m.distance > MAX_REGISTRY_DISTANCE[m.method || "name"]) { skip("osm: registry match too far away (unsure)"); continue; }
+
+  // Venue company held by the parent company of a known group
+  const parentGroup = groupByParent(companies[m.siren]);
+  if (parentGroup) {
+    if (parentGroup.show) published.push(chainPlace(base, parentGroup, m.siren));
+    else skip("osm: chain not verified enough");
+    continue;
+  }
 
   const result = classifyCompany(m.siren);
   if (result.skip) { skip(result.skip); continue; }

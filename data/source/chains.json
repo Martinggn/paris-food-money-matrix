@@ -773,14 +773,14 @@
     "match_names": [
       "gallika"
     ],
-    "category": "independent",
-    "show": false,
-    "fast_food": true,
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
     "research_id": null,
-    "owner": "Founders",
-    "note": "Greek pita and bowl street-food chain in Paris and La Défense; no outside investor found.",
-    "source_url": "https://www.parisbouge.com/mag/articles/restaurant-gallika-paris-la-vraie-pita-grecque-sinstalle-a-madeleine-2341",
-    "confidence": "low"
+    "owner": "Gallika, backed by Elevation Capital Partners",
+    "note": "Greek street-food chain, in the private equity portfolio of Elevation Capital Partners (Inter Invest group).",
+    "source_url": "https://elevation-cp.com/portfolio?strategy=private-equity&sub=Food+%26+Beverage",
+    "confidence": "high"
   },
   {
     "brand": "Compose",
@@ -921,14 +921,18 @@
     "match_names": [
       "bozen"
     ],
-    "category": "independent",
-    "show": false,
+    "category": "group",
+    "show": true,
     "fast_food": false,
     "research_id": null,
-    "owner": "Unknown private owners",
-    "note": "Japanese restaurant chain with sites in Paris, Vincennes, Levallois and Marseille.",
-    "source_url": "https://fr.gaultmillau.com/en/news/bozen",
-    "confidence": "low"
+    "owner": "Bozen group (founders Julien & Yoni)",
+    "note": "Japanese-fusion chain founded in 2011 by two childhood friends, now with restaurants across Paris, its suburbs and Marseille, run through the founders' holding companies.",
+    "source_url": "https://fr.gaultmillau.com/fr/news/bozen",
+    "confidence": "medium",
+    "parent_sirens": [
+      "911872661",
+      "793438821"
+    ]
   },
   {
     "brand": "Yatai Ramen",
@@ -1562,5 +1566,222 @@
     "source_url": "https://www.cfnews.net/L-actualite/LBO/Operations/Rachat-de-titres/Michalak-prend-gout-a-l-actionnariat-financier-682853",
     "since": 2023,
     "confidence": "high"
+  },
+  {
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "confidence": "high",
+    "brand": "Moma Group",
+    "match_names": [
+      "andia",
+      "manko"
+    ],
+    "parent_sirens": [
+      "790992572"
+    ],
+    "category": "private_equity",
+    "owner": "Butler Industries (85%), with founder Benjamin Patou",
+    "note": "Part of Moma Group, founded by Benjamin Patou. Butler Industries, the investment firm of private equity veteran Walter Butler, took 85% of the group in 2025.",
+    "source_url": "https://www.autoritedelaconcurrence.fr/sites/default/files/integral_texts/2025-02/25-010-Publique%20d%C3%A9cision%2025DCC35.pdf",
+    "since": 2025
+  },
+  {
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "confidence": "high",
+    "brand": "Paradis DNA",
+    "match_names": [
+      "miss ko",
+      "miss kō"
+    ],
+    "parent_sirens": [
+      "878516624"
+    ],
+    "category": "group",
+    "owner": "Groupe Paradis DNA (Claude Louzon)",
+    "note": "Run by Groupe Paradis DNA, the restaurant group founded by Claude Louzon behind Miss Kō and Hanoï Cà Phê.",
+    "source_url": "https://www.parisselectbook.com/2026/10/19/miss-ko-paris-la-table-reinventee-par-philippe-starck-a-decouvrir-absolument/"
+  },
+  {
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "confidence": "high",
+    "brand": "Pierre Hermé",
+    "match_names": [
+      "pierre herme"
+    ],
+    "category": "private_equity",
+    "owner": "Butler Industries (85%), with founder Pierre Hermé",
+    "note": "Pâtissier Pierre Hermé's shops. Butler Industries, the investment firm of private equity veteran Walter Butler, bought 85% in 2021 from L'Occitane's owners; the founder kept the rest.",
+    "source_url": "https://luxus-plus.com/en/investor-walter-butler-buys-pierre-herme/",
+    "since": 2021
+  },
+  {
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "confidence": "high",
+    "brand": "Butler Collection",
+    "match_names": [],
+    "osm_ids": [
+      "node/252874745",
+      "node/9662473017",
+      "node/13997709975"
+    ],
+    "category": "private_equity",
+    "owner": "Butler Industries (Walter Butler)",
+    "note": "Part of the Butler Collection of Butler Industries, the investment firm of private equity veteran Walter Butler.",
+    "source_url": "https://butlerindustries.com/portefeuille"
+  },
+  {
+    "brand": "Paris Society",
+    "match_names": [],
+    "osm_ids": [
+      "node/10911311886",
+      "node/6767966789",
+      "node/9924914117",
+      "node/9664147117",
+      "node/840927501"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": "girafe",
+    "owner": "Paris Society (Accor)",
+    "note": "Part of Paris Society, the restaurant and nightlife group fully acquired by hotel group Accor in November 2022 at a reported €330m valuation.",
+    "source_url": "https://www.lesrestos.com/decouvrir/info-du-jour/accor-nouveau-patron-de-paris-society",
+    "since": 2022,
+    "confidence": "high"
+  },
+  {
+    "brand": "Lov Group",
+    "match_names": [],
+    "osm_ids": [
+      "node/12949289357"
+    ],
+    "category": "group",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "owner": "Lov Group (Stéphane Courbit)",
+    "note": "Historic Paris ice-cream maker Pedone, part of Lov Group, Stéphane Courbit's investment company (also owner of Ladurée and Louis Fouquet).",
+    "source_url": "https://lovgroup.com/pedone/",
+    "confidence": "high"
+  },
+  {
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "confidence": "high",
+    "brand": "Fitz Group",
+    "match_names": [],
+    "osm_ids": [
+      "node/11085519040",
+      "node/1843639329",
+      "node/686810054",
+      "node/5557800182",
+      "node/11910505887"
+    ],
+    "owner": "Fitz Group, backed by Elevation Capital Partners",
+    "note": "Part of Fitz Group, the Paris 'eatertainment' restaurant group founded by Guillaume Bénard and Nick Heys, which is in the private equity portfolio of Elevation Capital Partners (Inter Invest group).",
+    "source_url": "https://elevation-cp.com/portfolio?strategy=private-equity&sub=Food+%26+Beverage"
+  },
+  {
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "confidence": "high",
+    "brand": "Junk",
+    "match_names": [
+      "junk",
+      "junk smash burgers",
+      "junk group",
+      "junk saint george"
+    ],
+    "owner": "Junk Group, backed by Elevation Capital Partners",
+    "note": "Smash-burger chain Junk, in the private equity portfolio of Elevation Capital Partners (Inter Invest group).",
+    "source_url": "https://elevation-cp.com/portfolio?strategy=private-equity&sub=Food+%26+Beverage"
+  },
+  {
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "confidence": "high",
+    "match_names": [],
+    "brand": "La Nouvelle Garde",
+    "since": 2020,
+    "osm_ids": [
+      "node/692061953",
+      "node/4843645426",
+      "node/3147475533",
+      "node/11816823286",
+      "node/14220111101"
+    ],
+    "owner": "La Nouvelle Garde, backed by Experienced Capital and FrenchFood Capital",
+    "note": "Brasserie group founded in 2019 by Charles Perez and Victor Dubillot. FrenchFood Capital invested in 2020; Experienced Capital co-led a €10M round with FrenchFood in 2022.",
+    "source_url": "https://frenchfoodcapital.com/en/participation/nouvelle-garde-2/"
+  },
+  {
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "confidence": "high",
+    "match_names": [],
+    "brand": "PNY",
+    "since": 2017,
+    "osm_ids": [
+      "node/3446162128",
+      "node/13658390101",
+      "node/5939055109",
+      "node/7705645985",
+      "node/9845425594"
+    ],
+    "owner": "PNY, backed by Generis Capital Partners and Initiative & Finance",
+    "note": "Paris burger chain. Generis Capital Partners has been a shareholder since 2017; Initiative & Finance joined in a €15M round alongside Generis.",
+    "source_url": "https://www.tendancehotellerie.fr/articles-breves/communique-de-presse/17932-article/pny-leve-15meur-aupres-de-generis-capital-partners-et-initiative-finance-afin-d-accelerer-sa-croissance"
+  },
+  {
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "confidence": "high",
+    "match_names": [],
+    "brand": "Eataly",
+    "since": 2022,
+    "osm_ids": [
+      "node/6388855934"
+    ],
+    "owner": "Investindustrial (52%)",
+    "note": "Italian food hall and restaurant group. Private equity firm Investindustrial bought a 52% majority stake in 2022; the Farinetti family and other shareholders keep the rest.",
+    "source_url": "https://www.businesswire.com/news/home/20220920006309/en/Investindustrial-Invests-in-Eataly-a-Global-Italian-Heritage-Restaurant-and-Food-Retail-Group-to-Strengthen-International-Expansion"
+  },
+  {
+    "category": "private_equity",
+    "show": true,
+    "fast_food": false,
+    "research_id": null,
+    "confidence": "high",
+    "match_names": [],
+    "brand": "Krispy Kreme",
+    "since": 2016,
+    "osm_ids": [
+      "node/12071732169",
+      "way/333491876",
+      "way/703841937",
+      "way/1060650603",
+      "way/1036323794",
+      "node/4110108970"
+    ],
+    "owner": "Krispy Kreme, Inc. (JAB Holding, main shareholder)",
+    "note": "Krispy Kreme now runs its French shops directly after buying out its French partner Wagram Food Service. JAB Holding, the investment firm behind Pret A Manger, took Krispy Kreme private in 2016 and stayed its largest shareholder after the 2021 IPO.",
+    "source_url": "https://lexpress-franchise.com/actualites/krispy-kreme-rachete-parts-wagram-food-service-et-reprend-developpement-france/"
   }
 ]

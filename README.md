@@ -1,6 +1,6 @@
 # Paris Food Money Matrix
 
-**Who owns what you eat in Paris?** An interactive map of 7,500+ restaurants, cafés, bars and bakeries, showing whether each one is backed by **private equity**, owned by a **large group**, or run **independently** — and pointing you to the nearest independent alternative.
+**Who owns what you eat in Paris?** An interactive map of nearly 8,000 restaurants, cafés, bars and bakeries, showing whether each one is backed by **private equity**, owned by a **large group**, or run **independently** — and pointing you to the nearest independent alternative.
 
 **Live site → [paris-food-money-matrix.vercel.app](https://paris-food-money-matrix.vercel.app/)**
 
@@ -26,9 +26,9 @@ Every place on the map comes from one of three sources, in order of priority:
 
 | Source | What it provides | Count |
 | --- | --- | --- |
-| **Hand-researched places** | Ownership verified against press articles, company announcements and the business registry; English notes and price levels. | ~110 |
-| **Chain brands** | A table of ~60 verified brands — restaurants, cafés, fast food and bakery chains (Starbucks, Big Mamma, Subway, O'Tacos, Le Grenier à Pain…). Every branch inherits the owner of its brand. | ~600 |
-| **OpenStreetMap + French business registry** | Venues from OpenStreetMap matched to the company running them — by name (≤ 50 m) or by a nearby search on registered trading names (≤ 60 m). A company with at most three sites, run only by individuals (directly or through a personal holding), is classified as independent and shown with its directors' names — unless the same people direct four or more such venue companies, in which case the place is shown as part of a multi-venue group. | ~7,000 |
+| **Hand-researched places** | Ownership verified against press articles, company announcements and the business registry; English notes and price levels. | ~160 |
+| **Chain brands** | A table of ~70 verified brands — restaurants, cafés, fast food and bakery chains (Starbucks, Big Mamma, Subway, O'Tacos, Le Grenier à Pain…). Every branch inherits the owner of its brand. | ~680 |
+| **OpenStreetMap + French business registry** | Venues from OpenStreetMap matched to the company running them — by name (≤ 50 m) or by a nearby search on registered trading names (≤ 60 m), or at the same address when one name contains the other (≤ 25 m, manually reviewed). A company with at most three sites, run only by individuals (directly or through a personal holding), is classified as independent and shown with its directors' names — unless the same people direct four or more such venue companies, in which case the place is shown as part of a multi-venue group. | ~7,100 |
 
 Places that cannot be classified with confidence — for instance a venue run by a company whose parent is unknown — are left out rather than guessed. Fast food outlets and bakeries are included only when they belong to a verified chain.
 

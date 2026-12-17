@@ -13,6 +13,8 @@
  *   1. name search   — same name, same postcode, food & drink company within 75 m
  *   2. nearby search — food & drink companies within 60 m whose name or trading
  *                      name resembles the venue's (for venues pass 1 missed)
+ *   2b. same address — still unmatched venues: one name contained in the other
+ *                      ("Bouillon Julien" / "JULIEN"), establishment within 25 m
  *   3. companies     — directors of every matched company, of their parent
  *                      companies, and of companies cited in the research sheet
  *
@@ -38,6 +40,8 @@ const NAME_SEARCH_DISTANCE = 75;   // metres
 const NEARBY_RADIUS_KM = 0.06;
 const NEARBY_MAX_DISTANCE = 60;    // metres
 const NEARBY_MAX_PAGES = 8;        // 25 companies per page
+const ADDRESS_RADIUS_KM = 0.03;
+const ADDRESS_MAX_DISTANCE = 25;   // metres: same building
 const WORKERS = 6;
 const REQUEST_SPACING_MS = 170;    // API limit: 7 requests / second
 
@@ -80,6 +84,27 @@ function sameName(a, b) {
   if (ta.length < 2 || tb.length < 2) return false;
   const shared = ta.filter((t) => t.length >= 3 && tb.includes(t)).length;
   return shared >= 2 && shared / Math.min(ta.length, tb.length) >= 0.6;
+}
+
+// Legal-form and filler words that say nothing about which venue it is
+const COMPANY_WORDS = new Set("societe commerciale exploitation ste sci holding groupe france".split(" "));
+// Words too common to identify a venue on their own (manual review, Dec 2026)
+const GENERIC_WORDS = new Set(("terrasse comptoir sushi pizza coffee petit petite moulin station troquet libanais " +
+  "primeur reserve victoria croissant madeleine olivier butte henri marie barista indochine story atelier " +
+  "jardin rouge europe marcel germain lamarck marceau pages coin place royal grill").split(" "));
+
+/**
+ * Looser test, used only at the same address: every word of one name appears
+ * as a whole word in the other ("Bouillon Julien" / "JULIEN",
+ * "Chez Gladines" / "GLADINES BUTTE AUX CAILLES").
+ */
+function nameWithin(a, b) {
+  const clean = (t) => tokens(t).filter((w) => !COMPANY_WORDS.has(w));
+  const ta = clean(a), tb = clean(b);
+  if (!ta.length || !tb.length) return false;
+  const [small, big] = ta.length <= tb.length ? [ta, tb] : [tb, ta];
+  if (small.every((t) => GENERIC_WORDS.has(t))) return false;
+  return small.join("").length >= 5 && small.every((t) => big.includes(t));
 }
 
 /* ---------- API access (shared rate limit across workers) ---------- */
@@ -164,7 +189,8 @@ function bestEstablishment(place, results, { maxDistance, checkName }) {
       if (d > maxDistance) continue;
       if (checkName) {
         const names = [company.nom_complet, company.nom_raison_sociale, est.nom_commercial, ...(est.liste_enseignes || [])];
-        if (!names.some((n) => sameName(place.name, n))) continue;
+        const test = checkName === "within" ? nameWithin : sameName;
+        if (!names.some((n) => test(place.name, n))) continue;
       }
       if (!best || d < best.distance) best = { company, siren: company.siren, distance: Math.round(d) };
     }
@@ -232,6 +258,28 @@ async function fillAddresses() {
       matches[p.osm_id] = previous && previous.siren ? { ...previous, nearby_v: 2 } : { siren: null, nearby_v: 2 };
     }
   }, "nearby search");
+
+  // Pass 2b — same address: venues still unmatched, looser name test but
+  // only for an establishment within ADDRESS_MAX_DISTANCE (same building)
+  const pass2b = places.filter((p) => { const m = matches[p.osm_id]; return m && !m.siren && !m.address_v; });
+  console.log(`Pass 2b (same address): ${pass2b.length} to check`);
+  await runPool(pass2b, async (p) => {
+    let m = null;
+    for (let page = 1; page <= NEARBY_MAX_PAGES && !m; page++) {
+      const data = await api("/near_point", {
+        lat: p.lat, long: p.lng, radius: ADDRESS_RADIUS_KM,
+        section_activite_principale: "I", per_page: 25, page,
+      });
+      m = bestEstablishment(p, data.results, { maxDistance: ADDRESS_MAX_DISTANCE, checkName: "within" });
+      if (page * 25 >= (data.total_results || 0)) break;
+    }
+    if (m) {
+      matches[p.osm_id] = { siren: m.siren, distance: m.distance, method: "address", nearby_v: 2, address_v: 1 };
+      companies[m.siren] = summarizeCompany(m.company);
+    } else {
+      matches[p.osm_id] = { ...matches[p.osm_id], address_v: 1 };
+    }
+  }, "same-address search");
 
   // Pass 3 — company records: matched companies, their parents, research-sheet companies
   const wanted = new Set(Object.values(matches).filter((m) => m && m.siren).map((m) => m.siren));
